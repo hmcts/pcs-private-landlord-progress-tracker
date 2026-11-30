@@ -410,3 +410,10 @@
   title: The served date when a notice was served in more than one way
   decision: "The journey asks for the date under each method the notice was served by, but the claim records one served date. Today it uses the date of the first method chosen, in the order the methods are listed. Decide whether it should be that date, the earliest date, or the latest one."
   outcome: open-question
+
+- id: DEC-052
+  date: "2026-11-30"
+  area: about-you
+  title: Asking claimants about text messages
+  decision: "The journey asks each claimant whether they want updates by text message, and for a mobile number, but the service doesn't send text messages, so the answer isn't used. Decide whether to stop asking, keep asking and store the answer for later, or send text message updates."
+  outcome: open-question
