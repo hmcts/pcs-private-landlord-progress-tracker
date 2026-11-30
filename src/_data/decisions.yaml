@@ -417,3 +417,10 @@
   title: Asking claimants about text messages
   decision: "The journey asks each claimant whether they want updates by text message, and for a mobile number, but the service doesn't send text messages, so the answer isn't used. Decide whether to stop asking, keep asking and store the answer for later, or send text message updates."
   outcome: open-question
+
+- id: DEC-053
+  date: "2026-11-30"
+  area: tenancy-and-grounds
+  title: Asking a landlord in Wales whether they are an exempt landlord
+  decision: "A legal representative making a claim about a property in Wales must say whether the landlord is an exempt landlord, but the self-represented journey doesn't ask. For a private landlord in Wales, whether they are registered, licensed or exempt under the Housing (Wales) Act 2014 is relevant to the claim. Decide whether the journey should ask it, and confirm the wording with legal colleagues."
+  outcome: open-question
