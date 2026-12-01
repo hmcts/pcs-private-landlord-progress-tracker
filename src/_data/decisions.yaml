@@ -412,11 +412,11 @@
   outcome: fix
 
 - id: DEC-053
-  date: "2026-11-30"
+  date: "2026-12-01"
   area: tenancy-and-grounds
   title: Asking a landlord in Wales whether they are an exempt landlord
-  decision: "A legal representative making a claim about a property in Wales must say whether the landlord is an exempt landlord, but the self-represented journey doesn't ask. For a private landlord in Wales, whether they are registered, licensed or exempt under the Housing (Wales) Act 2014 is relevant to the claim. Decide whether the journey should ask it, and confirm the wording with legal colleagues. On 1 December 2026 Joanne Earley said she thinks the question applies to social landlords only, and is checking."
-  outcome: open-question
+  decision: "A legal representative making a claim about a property in Wales must say whether the landlord is an exempt landlord. It has been confirmed that this question only applies to social landlords, so the private landlord journey won't ask it."
+  outcome: keep
 
 - id: DEC-054
   date: "2026-12-01"
