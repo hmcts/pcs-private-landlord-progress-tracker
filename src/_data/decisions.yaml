@@ -401,19 +401,103 @@
   date: "2026-11-24"
   area: notice
   title: The served date when a notice was served in more than one way
-  decision: "The journey asks for the date under each method the notice was served by, but the claim records one served date. Today it uses the date of the first method chosen, in the order the methods are listed. Decide whether it should be that date, the earliest date, or the latest one."
-  outcome: open-question
+  decision: "The journey asks for the date under each method the notice was served by, but the claim records one served date. The claim records the earliest of those dates, because the notice period runs from the first time the notice was served (agreed with Joanne Earley and Cassandra Middleton-Nunn, 1 December 2026)."
+  outcome: fix
 
 - id: DEC-052
   date: "2026-11-30"
   area: about-you
   title: Asking claimants about text messages
-  decision: "The journey asks each claimant whether they want updates by text message, and for a mobile number, but the service doesn't send text messages, so the answer isn't used. Decide whether to stop asking, keep asking and store the answer for later, or send text message updates."
-  outcome: open-question
+  decision: "The service doesn't send text messages yet, but the journey keeps asking each claimant whether they want updates by text message and stores the mobile number, so the court can use it and texts can be added later. The page uses the signed-off wording of the respond to a claim journey's text message page (agreed with Joanne Earley and Cassandra Middleton-Nunn, 1 December 2026)."
+  outcome: fix
 
 - id: DEC-053
   date: "2026-11-30"
   area: tenancy-and-grounds
   title: Asking a landlord in Wales whether they are an exempt landlord
-  decision: "A legal representative making a claim about a property in Wales must say whether the landlord is an exempt landlord, but the self-represented journey doesn't ask. For a private landlord in Wales, whether they are registered, licensed or exempt under the Housing (Wales) Act 2014 is relevant to the claim. Decide whether the journey should ask it, and confirm the wording with legal colleagues."
+  decision: "A legal representative making a claim about a property in Wales must say whether the landlord is an exempt landlord, but the self-represented journey doesn't ask. For a private landlord in Wales, whether they are registered, licensed or exempt under the Housing (Wales) Act 2014 is relevant to the claim. Decide whether the journey should ask it, and confirm the wording with legal colleagues. On 1 December 2026 Joanne Earley said she thinks the question applies to social landlords only, and is checking."
   outcome: open-question
+
+- id: DEC-054
+  date: "2026-12-01"
+  area: eligibility
+  title: Which courts a private landlord can claim through
+  decision: "Social landlords can only use the service for postcodes covered by the four pilot courts. It isn't yet decided whether private landlords have the same limit. The journey currently accepts any postcode in England or Wales that is mapped to a court, whether or not that court has started taking claims through the service."
+  outcome: open-question
+
+- id: DEC-055
+  date: "2026-12-01"
+  area: eligibility
+  title: How private landlords find the service
+  decision: "A GOV.UK start page is unlikely before national rollout, and private landlords are unlikely to go national in the first release, so access may follow the social landlord rollout. Decide where the service's entry point is hosted and how private landlords are given access to it."
+  outcome: open-question
+
+- id: DEC-056
+  date: "2026-12-01"
+  area: journey
+  title: The phase banner and the language toggle
+  decision: "The service is in beta, so the phase banner says Beta rather than Alpha, which the UCD prototype used. The Welsh language toggle moves into the phase banner bar, where other HMCTS services put it. Both apply to every journey in the frontend."
+  outcome: fix
+
+- id: DEC-057
+  date: "2026-12-01"
+  area: pay
+  title: Keeping the claim fee up to date
+  decision: "The claim fee comes from the fees register (£415 at present). It is looked up every time the start page loads rather than held, and the service request is created with the fee at the moment the claim is submitted, not when the claimant started."
+  outcome: fix
+
+- id: DEC-058
+  date: "2026-12-01"
+  area: eligibility
+  title: Postcodes on the border between England and Scotland
+  decision: "A postcode that covers England and Scotland is asked which of those two countries the property is in, in the same way as an England and Wales border postcode. A property in Scotland is told it can't use the service. A property in England continues."
+  outcome: fix
+
+- id: DEC-059
+  date: "2026-12-01"
+  area: eligibility
+  title: A postcode with no court
+  decision: "A real postcode in England or Wales should always be mapped to a court, so a postcode with none means the mapping is wrong. The claimant is told the service can't find the court for the postcode, and the service logs the postcode's outward code so it can be investigated."
+  outcome: fix
+
+- id: DEC-060
+  date: "2026-12-01"
+  area: rent-arrears
+  title: Where the money judgment and recovery steps questions go
+  decision: "The money judgment and steps taken to recover the arrears questions come before the section's first check your answers page. UCD is checking with Joanne Earley whether they go to PPWG again, as they were signed off before."
+  outcome: fix
+
+- id: DEC-061
+  date: "2026-12-01"
+  area: rent-arrears
+  title: Rent paid at other fixed intervals
+  decision: "Rent paid at other fixed intervals is due every set number of days, weeks, months or years. There is no due day: the rent periods are counted from the date the rent statement starts. The claimant can upload a statement or create one. UCD expect this to be rare."
+  outcome: fix
+
+- id: DEC-062
+  date: "2026-12-01"
+  area: rent-arrears
+  title: Rent paid under an informal arrangement
+  decision: "Rent paid under an informal or irregular arrangement can't be laid out as rent periods, so the claimant is only offered the option to upload a rent statement, with the wording the design gives for that case."
+  outcome: keep
+
+- id: DEC-063
+  date: "2026-12-01"
+  area: rent-arrears
+  title: Changing an answer after the rent statement exists
+  decision: "Changing the rent, how often it is paid, or how arrears are proved after a statement exists works like any change made from a check your answers page in the service. The statement is laid out again for the new answers, and payments are kept by their dates."
+  outcome: keep
+
+- id: DEC-064
+  date: "2026-12-01"
+  area: rent-arrears
+  title: Weekly rent periods
+  decision: "Weekly rent periods start on the first chosen day of the week on or after the date the statement starts."
+  outcome: fix
+
+- id: DEC-065
+  date: "2026-12-01"
+  area: rent-arrears
+  title: Rent statement dates and wording
+  decision: "The rent statement runs to today's date. Amount paid comes before the date paid on both the add payment and change payment pages. The check page uses the question's wording, \"What date should…\", for the statement start date."
+  outcome: fix
