@@ -401,14 +401,14 @@
   date: "2026-11-24"
   area: notice
   title: The served date when a notice was served in more than one way
-  decision: "The journey asks for the date under each method the notice was served by, but the claim records one served date. The claim records the earliest of those dates, because the notice period runs from the first time the notice was served (agreed with Joanne Earley and Cassandra Middleton-Nunn, 1 December 2026)."
+  decision: "The journey asks for the date under each method the notice was served by, but the claim records one served date. The claim records the earliest of those dates, because the notice period runs from the first time the notice was served (agreed on 1 December 2026)."
   outcome: fix
 
 - id: DEC-052
   date: "2026-11-30"
   area: about-you
   title: Asking claimants about text messages
-  decision: "The service doesn't send text messages yet, but the journey keeps asking each claimant whether they want updates by text message and stores the mobile number, so the court can use it and texts can be added later. The page uses the signed-off wording of the respond to a claim journey's text message page (agreed with Joanne Earley and Cassandra Middleton-Nunn, 1 December 2026)."
+  decision: "The service doesn't send text messages yet, but the journey keeps asking each claimant whether they want updates by text message and stores the mobile number, so the court can use it and texts can be added later. The page uses the signed-off wording of the respond to a claim journey's text message page (agreed on 1 December 2026)."
   outcome: fix
 
 - id: DEC-053
@@ -464,7 +464,7 @@
   date: "2026-12-01"
   area: rent-arrears
   title: Where the money judgment and recovery steps questions go
-  decision: "The money judgment and steps taken to recover the arrears questions come before the section's first check your answers page. UCD is checking with Joanne Earley whether they go to PPWG again, as they were signed off before."
+  decision: "The money judgment and steps taken to recover the arrears questions come before the section's first check your answers page. UCD is checking whether they go to PPWG again, as they were signed off before."
   outcome: fix
 
 - id: DEC-061
