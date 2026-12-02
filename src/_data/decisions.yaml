@@ -167,7 +167,7 @@
   date: "2026-11-11"
   area: eligibility
   title: Starting again with a draft claim
-  decision: Going back and starting again can create a second draft claim. If the claimant already has a draft claim, they'll be taken to it instead of a new one being created.
+  decision: Going back and starting again can create a second draft claim. If the claimant already has a draft claim, they'll be taken to it instead of a new one being created. Replaced by DEC-070 on 2 December 2026.
   outcome: fix
   ref: OBS-20
 
@@ -528,4 +528,11 @@
   area: journey
   title: Claims on the claimant's account page show the property postcode
   decision: "Each claim the claimant has made is listed with its property postcode as well as its claim number, because claimants will not remember the number. A draft has no defendants yet, so a case name cannot be used."
+  outcome: fix
+
+- id: DEC-070
+  date: "2026-12-02"
+  area: eligibility
+  title: Every claim the claimant starts is a new claim
+  decision: "Starting a claim always creates a new one, even when the claimant has a draft claim. Taking them to their draft instead dropped the property and answers they had just checked, and stopped a landlord with more than one property from starting a second claim. The claimant's account page lists every draft for them to continue. This replaces DEC-020."
   outcome: fix
