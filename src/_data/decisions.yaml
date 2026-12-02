@@ -501,3 +501,31 @@
   title: Rent statement dates and wording
   decision: "The rent statement runs to today's date. Amount paid comes before the date paid on both the add payment and change payment pages. The check page uses the question's wording, \"What date should…\", for the statement start date."
   outcome: fix
+
+- id: DEC-066
+  date: "2026-12-02"
+  area: journey
+  title: How claim numbers are shown
+  decision: "Claim numbers are shown with hyphens, like 1234-5678-9012-3456, on every page of the service. This matches the letters and emails the claimant gets, Manage Case and most other HMCTS online services. The service showed them with spaces on some pages and unbroken on others."
+  outcome: fix
+
+- id: DEC-067
+  date: "2026-12-02"
+  area: eligibility
+  title: Check the property and claimant type before the claim is started
+  decision: "After saying they are making the claim for themselves, the claimant checks their answers, including the property address and claimant type, before the claim is created. The page warns that these answers cannot be changed afterwards."
+  outcome: fix
+
+- id: DEC-068
+  date: "2026-12-02"
+  area: eligibility
+  title: Separate exit pages for solicitors and litigation friends
+  decision: "Solicitors are told to use MyHMCTS, which professional users will have to use at go-live. Litigation friends are told to use form N5. Each now has its own page, instead of one page that mentions both."
+  outcome: fix
+
+- id: DEC-069
+  date: "2026-12-02"
+  area: journey
+  title: Claims on the claimant's account page show the property postcode
+  decision: "Each claim the claimant has made is listed with its property postcode as well as its claim number, because claimants will not remember the number. A draft has no defendants yet, so a case name cannot be used."
+  outcome: fix
