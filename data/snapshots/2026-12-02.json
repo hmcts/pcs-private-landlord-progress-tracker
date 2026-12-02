@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "generatedAt": "2026-12-02T06:05:40.690Z",
+  "generatedAt": "2026-12-02T12:59:17.842Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -24,8 +24,8 @@
           "derived": 0,
           "total": 46,
           "counts": {
-            "done": 1,
-            "indeterminate": 35,
+            "done": 3,
+            "indeterminate": 33,
             "new": 10
           },
           "clashes": [],
@@ -34,8 +34,8 @@
               "key": "HDPI-10042",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10042",
               "summary": "1. Start page, sign-in, and the private landlord and trespass checks",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-01",
               "due": "2026-12-02",
               "forecast": false
@@ -44,8 +44,8 @@
               "key": "HDPI-10043",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10043",
               "summary": "2. Property address and eligibility check",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-02",
               "due": "2026-12-03",
               "forecast": false
@@ -54,7 +54,7 @@
               "key": "HDPI-10044",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10044",
               "summary": "3. Create the claim and tell the claimant they're eligible",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2026-12-03",
               "due": "2026-12-04",
@@ -74,7 +74,7 @@
               "key": "HDPI-10045",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10045",
               "summary": "4. Task list showing each section of the claim and its status",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2026-12-04",
               "due": "2026-12-07",
@@ -84,7 +84,7 @@
               "key": "HDPI-10046",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10046",
               "summary": "5. Save for later, without overwriting changes made in another tab",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2026-12-07",
               "due": "2026-12-08",
@@ -809,7 +809,7 @@
     "epics": 3,
     "epicsDone": 0,
     "items": 73,
-    "itemsDone": 1,
+    "itemsDone": 3,
     "undated": 0
   }
 }
