@@ -536,3 +536,31 @@
   title: Every claim the claimant starts is a new claim
   decision: "Starting a claim always creates a new one, even when the claimant has a draft claim. Taking them to their draft instead dropped the property and answers they had just checked, and stopped a landlord with more than one property from starting a second claim. The claimant's account page lists every draft for them to continue. This replaces DEC-020."
   outcome: fix
+
+- id: DEC-071
+  date: "2026-12-03"
+  area: about-you
+  title: A registered company claims alone, and additional claimants are always individuals
+  decision: "When the claimant is a registered company, the company is the only claimant and is not asked about other claimants. When the claimant is an individual, they can add other claimants, who are always individuals, so the journey no longer asks whether the next claimant is an individual or a company. This is built and still to be confirmed by the service team; it will be reverted if it is not confirmed."
+  outcome: open-question
+
+- id: DEC-072
+  date: "2026-12-03"
+  area: check-and-submit
+  title: Underlessee and mortgagee section of the claim form for private landlords
+  decision: "The private landlord journey does not ask about underlessees or mortgagees, so the section is expected to be removed from the private landlord claim form rather than answered 'no'. The service team is checking the whole claim form against the private landlord screens and will say what to remove or add. The claim form template is not changed until then."
+  outcome: open-question
+
+- id: DEC-073
+  date: "2026-12-03"
+  area: rent-arrears
+  title: The rent statement is a separate document in the claim pack
+  decision: "The rent arrears the claimant enters produce their own rent statement document, sent with the claim form as a supporting document rather than printed on it. Its template is being drafted from the rent statements social landlords upload, and will go to the judiciary for review."
+  outcome: open-question
+
+- id: DEC-074
+  date: "2026-12-03"
+  area: rent-arrears
+  title: The manual rent statement screens are the final design
+  decision: "The screens for entering a rent statement by hand are expected to be the final design, with sign-off due on 2026-12-04."
+  outcome: open-question
