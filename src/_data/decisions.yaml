@@ -540,22 +540,22 @@
 - id: DEC-071
   date: "2026-12-03"
   area: about-you
-  title: A registered company claims alone, and additional claimants are always individuals
-  decision: "When the claimant is a registered company, the company is the only claimant and is not asked about other claimants. When the claimant is an individual, they can add other claimants, who are always individuals, so the journey no longer asks whether the next claimant is an individual or a company. This is built and still to be confirmed by the service team; it will be reverted if it is not confirmed."
-  outcome: open-question
+  title: Additional claimants can be individuals or registered companies
+  decision: "The morning call proposed that a registered company claims alone and that additional claimants are always individuals. On the afternoon call the service team confirmed, after checking with the judges, that a claimant of either kind can add other claimants of either kind. It is very unlikely, but it must be allowed. We will keep the journey as built: it still asks whether each additional claimant is an individual or a registered company, and check your answers shows each claimant's type. The change made for the proposal (HDPI-10223, pcs-frontend#2448 and pcs-api#3386) was not merged."
+  outcome: keep
 
 - id: DEC-072
   date: "2026-12-03"
   area: check-and-submit
   title: Underlessee and mortgagee section of the claim form for private landlords
-  decision: "The private landlord journey does not ask about underlessees or mortgagees, so the section is expected to be removed from the private landlord claim form rather than answered 'no'. The service team is checking the whole claim form against the private landlord screens and will say what to remove or add. The claim form template is not changed until then."
+  decision: "The private landlord journey does not ask about underlessees or mortgagees, so the section is expected to be removed from the private landlord claim form rather than answered 'no'. The service team is checking the whole claim form against the private landlord screens and will say what to remove or add. The claim form template is not changed until then. On the afternoon call we suggested answering 'no' in the section rather than removing it. The service team will put both options to the judges, and check whether the private landlord journey asks anything the social landlord journey does not."
   outcome: open-question
 
 - id: DEC-073
   date: "2026-12-03"
   area: rent-arrears
   title: The rent statement is a separate document in the claim pack
-  decision: "The rent arrears the claimant enters produce their own rent statement document, sent with the claim form as a supporting document rather than printed on it. Its template is being drafted from the rent statements social landlords upload, and will go to the judiciary for review."
+  decision: "The rent arrears the claimant enters produce their own rent statement document, sent with the claim form as a supporting document rather than printed on it. Its template is being drafted from the rent statements social landlords upload, and will go to the judiciary for review. The UCD team sent a draft template on 3 December, and the service team is sending it to the judges."
   outcome: open-question
 
 - id: DEC-074
