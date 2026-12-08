@@ -147,3 +147,8 @@ export function toSnapshot(cfg: Config, m: Model, generatedAt: Date): Snapshot {
     },
   }
 }
+
+/** Epic names without Jira's leading "CUI " channel label, which means nothing to the public. */
+export function withoutChannelLabel(issues: Issue[]): Issue[] {
+  return issues.map((i) => (i.issuetype.name === 'Epic' ? { ...i, summary: i.summary.replace(/^CUI\s+/, '') } : i))
+}

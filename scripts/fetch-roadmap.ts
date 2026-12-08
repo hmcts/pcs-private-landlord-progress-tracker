@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { inside } from './lib/paths.ts'
 import { buildModel, fetchIssues, loadConfig, renderPdf } from './lib/roadmap-runner.ts'
-import { toSnapshot } from './lib/snapshot.ts'
+import { toSnapshot, withoutChannelLabel } from './lib/snapshot.ts'
 import { publicRunner } from './public-twg.ts'
 
 const { values } = parseArgs({
@@ -26,7 +26,9 @@ const now = new Date()
 const today = values.today ?? now.toISOString().slice(0, 10)
 if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`--today must be YYYY-MM-DD, got "${today}"`)
 const cfg = loadConfig(values.config!)
-const { issues, epics } = fetchIssues(cfg, publicRunner())
+const fetched = fetchIssues(cfg, publicRunner())
+const issues = withoutChannelLabel(fetched.issues)
+const { epics } = fetched
 const model = buildModel(cfg, issues, today)
 const snapshot = toSnapshot(cfg, model, now)
 

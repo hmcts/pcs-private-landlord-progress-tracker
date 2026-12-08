@@ -2,7 +2,7 @@
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { buildModel, twgQuery, type Config, type Issue } from '../scripts/lib/roadmap-runner.ts'
-import { itemRows, toSnapshot } from '../scripts/lib/snapshot.ts'
+import { itemRows, toSnapshot, withoutChannelLabel } from '../scripts/lib/snapshot.ts'
 
 const CFG: Config = {
   title: 'Test roadmap', project: 'HDPI', jira_url: 'https://jira.example/', start: '2026-11-02',
@@ -153,5 +153,18 @@ describe('start date fallback', () => {
     ]))
     assert.equal(a.customfield_10015, '2026-11-11')
     assert.equal(b.customfield_10015, '2026-11-02')
+  })
+})
+
+describe('withoutChannelLabel', () => {
+  test('drops the leading CUI from epic names only', () => {
+    const out = withoutChannelLabel([
+      epic('HDPI-1', { summary: 'CUI Private Landlord - Make a possession claim online' }),
+      issue('HDPI-2', { summary: 'CUI counterclaim, standalone' }),
+      epic('HDPI-3', { summary: 'Private Landlord - Enforce' }),
+    ])
+    assert.deepEqual(out.map((i) => i.summary), [
+      'Private Landlord - Make a possession claim online', 'CUI counterclaim, standalone', 'Private Landlord - Enforce',
+    ])
   })
 })
