@@ -711,3 +711,10 @@
   title: What happens after a defendant says they are in a breathing space
   decision: "The response asks a defendant facing a rent arrears claim whether they are in a breathing space, but nothing follows from the answer. To decide: whether it is shown on the case and in the response, whether court staff get a task to check it, and whether it stops the claimant applying to enforce."
   outcome: open-question
+
+- id: DEC-096
+  date: "2026-12-08"
+  area: journey
+  title: The starting screens for legal representatives in MyHMCTS
+  decision: "The opening screens for a legal representative making a claim in MyHMCTS follow the agreed professional journeys design. Every legal representative is asked who they are making the claim for: their own organisation, a client, or as a litigation friend. A solicitor acting for a client enters the client's name and registered address, which is not used for serving documents. Contact details stay those of the firm. Mortgage lenders and other claimant types are not yet able to use the service."
+  outcome: fix
