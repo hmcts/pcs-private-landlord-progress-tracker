@@ -564,3 +564,52 @@
   title: The manual rent statement screens are the final design
   decision: "The screens for entering a rent statement by hand are expected to be the final design, with sign-off due on 2026-12-04."
   outcome: open-question
+
+- id: DEC-075
+  date: "2026-12-08"
+  area: tenancy-and-grounds
+  title: Which assured tenancy grounds a legal representative is offered
+  decision: "Legal representatives will be able to make a claim for a private landlord in MyHMCTS, by extending the existing legal representative claim. That claim currently offers the assured tenancy grounds as they were before the Renters' Rights Act, while the private landlord journey offers the updated list. To decide: whether a private landlord's legal representative gets the updated list, and whether social landlords' assured tenancy claims move to it too, so every assured claim uses one list."
+  outcome: open-question
+
+- id: DEC-076
+  date: "2026-12-08"
+  area: other
+  title: Hearing case type for a private landlord claim
+  decision: "Possession claims are given a hearing case type and subtype only when the claimant is a social or community landlord, so a private landlord claim, from the citizen journey or a legal representative, reaches the hearings service without one. To decide: the case type and subtype a private landlord claim should have."
+  outcome: open-question
+
+- id: DEC-077
+  date: "2026-12-08"
+  area: about-you
+  title: More than one claimant on a legal representative's claim
+  decision: "The private landlord journey lets a landlord add other claimants, such as co-owners. The legal representative claim takes its one claimant from the firm's details. To decide: whether a legal representative can name the landlord they act for, and more than one landlord, on a private landlord claim."
+  outcome: open-question
+
+- id: DEC-078
+  date: "2026-12-08"
+  area: journey
+  title: Pre-action protocol questions for a private landlord claim
+  decision: "The legal representative claim asks every claimant about the pre-action protocol for social landlords, and offers social landlord remedies such as demotion of tenancy and suspension of the right to buy. To decide: whether a private landlord claim skips these questions, or is asked something else in their place."
+  outcome: open-question
+
+- id: DEC-079
+  date: "2026-12-08"
+  area: notice
+  title: How a legal representative records how the notice was served
+  decision: "The private landlord journey records every method used to serve the notice, each with its own date. The legal representative claim records one method. To decide: whether a legal representative's private landlord claim records one method or several."
+  outcome: open-question
+
+- id: DEC-080
+  date: "2026-12-08"
+  area: rent-arrears
+  title: Rent statement on a legal representative's claim
+  decision: "Legal representatives upload a rent statement. The private landlord journey also lets the landlord create one by entering the rent and payments. To decide: whether a legal representative making a private landlord claim can create the statement as well, or only upload it."
+  outcome: open-question
+
+- id: DEC-081
+  date: "2026-12-08"
+  area: eligibility
+  title: What the private landlord journey tells a solicitor
+  decision: "The private landlord journey sends a solicitor making a claim to MyHMCTS. To decide: the wording of that page once legal representatives can make private landlord claims in MyHMCTS, and when it can go live."
+  outcome: open-question
