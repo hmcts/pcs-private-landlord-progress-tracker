@@ -1,4 +1,4 @@
-// Inline SVG charts for the site, drawn from snapshots: the roadmap timeline and the burn-up.
+// Inline SVG charts for the site, drawn from snapshots: the roadmap timeline and the burn-down.
 //
 // Independent of the generator, so the site builds from committed snapshots alone.
 // Each chart is decorative-plus-summary (role="img" with a title and description); the page
@@ -180,33 +180,43 @@ export function roadmapSvg(s: Snapshot, today: string): string {
 
 export interface BurnupPoint { date: string; items: number; itemsDone: number }
 
-/** Scope (all child items) and done items over time, one point per snapshot. */
-export function burnupSvg(points: BurnupPoint[]): string {
+/**
+ * Child items not yet done, from `start` to `end`, with a dotted line from the items left on the first
+ * day to none on the last.
+ */
+export function burndownSvg(points: BurnupPoint[], start = '2026-12-01', end = '2027-04-01'): string {
   const W = 960
   const H = 260
   const L = 48
   const R = W - 16
   const T = 16
   const B = H - 32
-  const max = Math.max(1, ...points.map((p) => p.items))
-  const t0 = t(points[0].date)
-  const t1 = Math.max(t0 + DAY, t(points.at(-1)!.date))
+  const shown = points.filter((p) => p.date >= start && p.date <= end)
+  const left = (p: BurnupPoint) => p.items - p.itemsDone
+  const max = Math.max(1, ...shown.map(left))
+  const t0 = t(start)
+  const t1 = t(end)
   const px = (d: string) => L + ((t(d) - t0) / (t1 - t0)) * (R - L)
   const py = (v: number) => B - (v / max) * (B - T)
-  const line = (k: 'items' | 'itemsDone') => points.map((p, i) => `${i ? 'L' : 'M'}${px(p.date)} ${py(p[k])}`).join(' ')
 
   const out: string[] = []
   for (const v of [0, Math.round(max / 2), max]) {
     out.push(`<line x1="${L}" y1="${py(v)}" x2="${R}" y2="${py(v)}" stroke="${GRID}"/>`,
       `<text x="${L - 6}" y="${py(v) + 4}" text-anchor="end" font-size="12" fill="${SUB}">${v}</text>`)
   }
-  out.push(`<text x="${L}" y="${H - 8}" font-size="12" fill="${SUB}">${fmtDate(points[0].date)}</text>`,
-    `<text x="${R}" y="${H - 8}" text-anchor="end" font-size="12" fill="${SUB}">${fmtDate(points.at(-1)!.date)}</text>`,
-    `<path d="${line('items')}" fill="none" stroke="${SUB}" stroke-width="2" stroke-dasharray="6 4"/>`,
-    `<path d="${line('itemsDone')}" fill="none" stroke="#00703c" stroke-width="3"/>`)
-  const last = points.at(-1)!
-  const desc = `On ${fmtDate(last.date)}, ${last.itemsDone} of ${last.items} child items were done.`
+  out.push(`<text x="${L}" y="${H - 8}" font-size="12" fill="${SUB}">${fmtDate(start)}</text>`,
+    `<text x="${R}" y="${H - 8}" text-anchor="end" font-size="12" fill="${SUB}">${fmtDate(end)}</text>`)
+  if (shown.length) {
+    out.push(`<path d="M${px(start)} ${py(left(shown[0]))} L${px(end)} ${py(0)}" fill="none" stroke="${SUB}" ` +
+      `stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`,
+      `<path d="${shown.map((p, i) => `${i ? 'L' : 'M'}${px(p.date)} ${py(left(p))}`).join(' ')}" fill="none" ` +
+      `stroke="#1d70b8" stroke-width="3"/>`)
+  }
+  const last = shown.at(-1)
+  const desc = last
+    ? `On ${fmtDate(last.date)}, ${left(last)} of ${last.items} child items were still to do, against a target of none by ${fmtDate(end)}.`
+    : `No snapshots between ${fmtDate(start)} and ${fmtDate(end)}.`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" ` +
-    `aria-labelledby="burnup-title burnup-desc" ${FONT}><title id="burnup-title">Burn-up</title>` +
-    `<desc id="burnup-desc">${esc(desc)}</desc>${out.join('')}</svg>`
+    `aria-labelledby="burndown-title burndown-desc" ${FONT}><title id="burndown-title">Burn-down</title>` +
+    `<desc id="burndown-desc">${esc(desc)}</desc>${out.join('')}</svg>`
 }

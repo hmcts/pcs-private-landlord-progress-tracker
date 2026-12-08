@@ -690,3 +690,24 @@
   title: The rest of check your answers and the statement of truth
   decision: "The design for check your answers shows only the first three sections. To decide: the remaining sections and the statement of truth."
   outcome: open-question
+
+- id: DEC-093
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: An offer to pay in instalments after "I'm not sure"
+  decision: "A defendant who answers \"I'm not sure\" to whether they have agreed to repay the arrears is offered the chance to pay in instalments, as they are after \"No\". The offer page's opening sentence is reworded to fit both answers."
+  outcome: fix
+
+- id: DEC-094
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The reference on the response submitted page
+  decision: "The response submitted page shows the case number, the 16-digit reference the defendant already sees on their dashboard and letters, rather than a separate response reference."
+  outcome: fix
+
+- id: DEC-095
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: What happens after a defendant says they are in a breathing space
+  decision: "The response asks a defendant facing a rent arrears claim whether they are in a breathing space, but nothing follows from the answer. To decide: whether it is shown on the case and in the response, whether court staff get a task to check it, and whether it stops the claimant applying to enforce."
+  outcome: open-question

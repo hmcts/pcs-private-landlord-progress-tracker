@@ -1,8 +1,8 @@
 // Roadmap data for the templates, from the committed daily snapshots in data/snapshots/.
 // The latest snapshot drives the Roadmap and Overview pages; all of them
-// together give the burn-up.
+// together give the burn-down.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { burnupSvg, roadmapSvg } from '../../scripts/lib/svg.ts'
+import { burndownSvg, roadmapSvg } from '../../scripts/lib/svg.ts'
 
 const DIR = 'data/snapshots'
 const STALE_AFTER_DAYS = 3 // the job runs Mon–Fri, so allow for a weekend
@@ -22,7 +22,7 @@ export default function () {
     stale: ageDays > STALE_AFTER_DAYS,
     pdf: existsSync('build/roadmap.pdf'),
     svg: latest.totals.epics ? roadmapSvg(latest, today) : '',
-    burnup: points.length > 1 && points.some((p) => p.items) ? burnupSvg(points) : '',
+    burndown: points.some((p) => p.items) ? burndownSvg(points) : '',
     rows: latest.lanes.flatMap((l) => l.rows.map((r) => ({ ...r, items: r.items ?? [], lane: l.title }))),
   }
 }

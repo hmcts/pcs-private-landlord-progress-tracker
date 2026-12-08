@@ -55,9 +55,9 @@ description: The tickets in the epics labelled PrivateLandlord in the HDPI Jira 
 {% endfor %}</ul>
 {% endif %}
 
-{% if roadmap.burnup %}
-<h2 class="govuk-heading-l">Burn-up</h2>
-<p class="govuk-body">Child items across all epics: the dashed line is the total scope and the green line is the number done.</p>
-<div class="app-chart">{{ roadmap.burnup }}</div>
+{% if roadmap.burndown %}
+<h2 class="govuk-heading-l">Burn-down</h2>
+<p class="govuk-body">Child items across all epics still to do, from 1 December 2026 to 1 April 2027. The dotted line runs from the items left on 1 December to none on 1 April. The line rises when new items are added.</p>
+<div class="app-chart">{{ roadmap.burndown }}</div>
 {% endif %}
 {% endif %}

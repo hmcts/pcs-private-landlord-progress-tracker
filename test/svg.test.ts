@@ -1,7 +1,7 @@
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { EpicRow, ItemRow, Snapshot } from '../scripts/lib/snapshot.ts'
-import { burnupSvg, esc, fmtDate, roadmapSvg } from '../scripts/lib/svg.ts'
+import { burndownSvg, esc, fmtDate, roadmapSvg } from '../scripts/lib/svg.ts'
 
 function row(key: string, p: Partial<EpicRow> = {}): EpicRow {
   return { key, url: `https://jira.example/browse/${key}`, summary: `${key} summary`, status: 'New', category: 'new',
@@ -66,14 +66,24 @@ describe('roadmapSvg', () => {
   })
 })
 
-describe('burnupSvg', () => {
-  test('draws scope and done lines with a summary', () => {
-    const svg = burnupSvg([
-      { date: '2026-11-09', items: 10, itemsDone: 0 },
-      { date: '2026-11-20', items: 12, itemsDone: 5 },
+describe('burndownSvg', () => {
+  test('draws the items left from 1 December and a dotted line to none on 1 April', () => {
+    const svg = burndownSvg([
+      { date: '2026-11-20', items: 12, itemsDone: 0 },
+      { date: '2026-12-01', items: 10, itemsDone: 2 },
+      { date: '2026-12-08', items: 14, itemsDone: 5 },
     ])
     assert.equal((svg.match(/<path /g) ?? []).length, 2)
-    assert.match(svg, /5 of 12 child items were done/)
+    assert.match(svg, /stroke-dasharray="2 5"/)
+    assert.match(svg, />1 Dec 2026</)
+    assert.match(svg, />1 Apr 2027</)
+    assert.match(svg, />9</) // the most left, 14 - 5, tops the axis
+    assert.match(svg, /9 of 14 child items were still to do, against a target of none by 1 Apr 2027/)
+  })
+  test('says so when no snapshot falls in the range', () => {
+    const svg = burndownSvg([{ date: '2026-11-20', items: 12, itemsDone: 0 }])
+    assert.equal((svg.match(/<path /g) ?? []).length, 0)
+    assert.match(svg, /No snapshots between 1 Dec 2026 and 1 Apr 2027/)
   })
 })
 
