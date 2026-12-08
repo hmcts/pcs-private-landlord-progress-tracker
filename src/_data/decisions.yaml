@@ -568,9 +568,9 @@
 - id: DEC-075
   date: "2026-12-08"
   area: tenancy-and-grounds
-  title: Which assured tenancy grounds a legal representative is offered
-  decision: "Legal representatives will be able to make a claim for a private landlord in MyHMCTS, by extending the existing legal representative claim. That claim currently offers the assured tenancy grounds as they were before the Renters' Rights Act, while the private landlord journey offers the updated list. To decide: whether a private landlord's legal representative gets the updated list, and whether social landlords' assured tenancy claims move to it too, so every assured claim uses one list."
-  outcome: open-question
+  title: A legal representative gets the private landlord assured tenancy grounds
+  decision: "A legal representative making a claim for a private landlord is offered the same assured tenancy grounds as the private landlord journey, which include the Renters' Rights Act grounds. Social landlords' assured tenancy claims keep the current grounds, because there is no date yet for the change to apply to social landlords."
+  outcome: fix
 
 - id: DEC-076
   date: "2026-12-08"
@@ -582,30 +582,30 @@
 - id: DEC-077
   date: "2026-12-08"
   area: about-you
-  title: More than one claimant on a legal representative's claim
-  decision: "The private landlord journey lets a landlord add other claimants, such as co-owners. The legal representative claim takes its one claimant from the firm's details. To decide: whether a legal representative can name the landlord they act for, and more than one landlord, on a private landlord claim."
-  outcome: open-question
+  title: A legal representative can name more than one landlord
+  decision: "A legal representative making a claim for a private landlord can name the landlord they act for, and add more than one, such as co-owners, as in the private landlord journey."
+  outcome: fix
 
 - id: DEC-078
   date: "2026-12-08"
   area: journey
-  title: Pre-action protocol questions for a private landlord claim
-  decision: "The legal representative claim asks every claimant about the pre-action protocol for social landlords, and offers social landlord remedies such as demotion of tenancy and suspension of the right to buy. To decide: whether a private landlord claim skips these questions, or is asked something else in their place."
-  outcome: open-question
+  title: No pre-action protocol questions on a private landlord claim
+  decision: "The pre-action protocol questions, which are for social landlords, are hidden on a claim for a private landlord."
+  outcome: fix
 
 - id: DEC-079
   date: "2026-12-08"
   area: notice
-  title: How a legal representative records how the notice was served
-  decision: "The private landlord journey records every method used to serve the notice, each with its own date. The legal representative claim records one method. To decide: whether a legal representative's private landlord claim records one method or several."
-  outcome: open-question
+  title: Every notice service method, each with its own date
+  decision: "A legal representative making a claim for a private landlord records every method used to serve the notice, each with its own date, as in the private landlord journey."
+  outcome: fix
 
 - id: DEC-080
   date: "2026-12-08"
   area: rent-arrears
-  title: Rent statement on a legal representative's claim
-  decision: "Legal representatives upload a rent statement. The private landlord journey also lets the landlord create one by entering the rent and payments. To decide: whether a legal representative making a private landlord claim can create the statement as well, or only upload it."
-  outcome: open-question
+  title: A legal representative uploads the rent statement
+  decision: "A legal representative making a claim for a private landlord uploads the rent statement. They can't create one by entering the rent and payments."
+  outcome: fix
 
 - id: DEC-081
   date: "2026-12-08"
