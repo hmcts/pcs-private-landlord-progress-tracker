@@ -55,6 +55,11 @@ describe('roadmapSvg', () => {
     assert.match(svg, /Forecast: no dates in Jira yet/)
     assert.match(svg, /2 tickets from/)
   })
+  test('leaves the forecast key out when no ticket is a forecast', () => {
+    const svg = roadmapSvg(snap([row('HDPI-1', { items: [item('HDPI-11', { category: 'done' })] })]), '2026-11-20')
+    assert.match(svg, />To do</)
+    assert.doesNotMatch(svg, /Forecast/)
+  })
   test('renders an old snapshot with no tickets', () => {
     const svg = roadmapSvg(snap([row('HDPI-1', { start: '2026-11-09', due: '2026-12-18' })]), '2026-11-20')
     assert.match(svg, />HDPI-1</)

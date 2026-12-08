@@ -153,8 +153,10 @@ export function roadmapSvg(s: Snapshot, today: string): string {
     const c = s.lanes[0].colour
     const ly = bottom + 12
     let lx = 14
-    for (const [label, cat, forecast] of [['Done', 'done', false], ['In progress', 'indeterminate', false],
-      ['To do', 'new', false], ['Forecast: no dates in Jira yet', 'new', true]] as const) {
+    const keys: [string, string, boolean][] = [['Done', 'done', false], ['In progress', 'indeterminate', false],
+      ['To do', 'new', false]]
+    if (items.some((i) => i.forecast)) keys.push(['Forecast: no dates in Jira yet', 'new', true])
+    for (const [label, cat, forecast] of keys) {
       out.push(`<rect x="${lx}" y="${ly}" width="22" height="12" rx="2" ${itemStyle(c, cat, forecast)}/>`,
         `<text x="${lx + 28}" y="${ly + 10}" font-size="12" fill="${INK}">${label}</text>`)
       lx += 28 + label.length * 7 + 20
