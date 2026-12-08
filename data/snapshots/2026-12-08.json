@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "generatedAt": "2026-12-08T17:14:56.339Z",
+  "generatedAt": "2026-12-08T17:54:24.760Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -498,8 +498,8 @@
           "summary": "Private Landlord - Respond to a possession claim online",
           "status": "New",
           "category": "new",
-          "start": "2027-01-05",
-          "due": "2027-02-28",
+          "start": "2027-01-04",
+          "due": "2027-01-29",
           "derived": 0,
           "total": 14,
           "counts": {
