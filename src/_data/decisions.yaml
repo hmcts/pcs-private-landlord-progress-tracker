@@ -613,3 +613,91 @@
   title: What the private landlord journey tells a solicitor
   decision: "The private landlord journey sends a solicitor making a claim to MyHMCTS. To decide: the wording of that page once legal representatives can make private landlord claims in MyHMCTS, and when it can go live."
   outcome: open-question
+
+- id: DEC-082
+  date: "2026-12-08"
+  area: rent-arrears
+  title: Saving the same start date keeps changes to a period
+  decision: "When a claimant has changed the amount or date due in one period of a created rent statement, saving the statement start date again without changing it keeps that change. A different start date still lays the statement out again."
+  outcome: fix
+  ref: HDPI-10457
+
+- id: DEC-083
+  date: "2026-12-08"
+  area: rent-arrears
+  title: A start date with no rent due yet is refused
+  decision: "A claim for rent arrears needs rent that is owed, so a rent statement start date from which no rent has fallen due by today is refused, with the message 'The statement must include at least one date the rent was due. Choose an earlier start date'."
+  outcome: fix
+  ref: HDPI-10458
+
+- id: DEC-084
+  date: "2026-12-08"
+  area: rent-arrears
+  title: A rent statement that shows nothing owed can't be continued from
+  decision: "If a created rent statement shows nothing owed, or an overpayment, the claimant can't continue from it, as there are no rent arrears. There is no minimum amount, because the arrears needed depend on the ground."
+  outcome: fix
+  ref: HDPI-10060
+
+- id: DEC-085
+  date: "2026-12-09"
+  area: rent-arrears
+  title: Changing the date a period's rent was due
+  decision: "A claimant can change the date rent was due in one period of a created rent statement. Today only that date moves, so a payment made between the old and new date fits no period. To decide: whether the period's start and end, and the next period, move with it."
+  outcome: open-question
+  ref: HDPI-10060
+
+- id: DEC-086
+  date: "2026-12-09"
+  area: rent-arrears
+  title: Switching away from a created rent statement
+  decision: "A claimant who has created a rent statement and then chooses to upload one, or says the rent is paid by informal arrangement, loses the created statement without a warning. To decide: warn them before it is cleared, keep it, or keep clearing it without a warning."
+  outcome: open-question
+  ref: HDPI-10060
+
+- id: DEC-087
+  date: "2026-12-09"
+  area: rent-arrears
+  title: Limits on amounts in a rent statement
+  decision: "To decide: whether there is a maximum amount of rent due or paid in a rent statement, and whether a payment of £0 is allowed."
+  outcome: open-question
+  ref: HDPI-10060
+
+- id: DEC-088
+  date: "2026-12-09"
+  area: rent-arrears
+  title: Whether a rent statement grows over time
+  decision: "A created rent statement runs to the day it is saved. To decide: whether it gains new periods as time passes, when the claimant comes back to it later, or stays as it was laid out."
+  outcome: open-question
+  ref: HDPI-10060
+
+- id: DEC-089
+  date: "2026-12-09"
+  area: rent-arrears
+  title: Changing the rent to weekly from the rent arrears summary
+  decision: "To decide: whether a claimant who changes how often rent is paid to weekly from the rent arrears summary is asked which day of the week it is due before they return to the summary."
+  outcome: open-question
+  ref: HDPI-10060
+
+- id: DEC-090
+  date: "2026-12-09"
+  area: rent-arrears
+  title: Check your answers cards for a created rent statement
+  decision: "To decide: whether a created rent statement is checked on one check your answers card or two (proof of rent arrears, and the rent statement)."
+  outcome: open-question
+  ref: HDPI-10060
+
+- id: DEC-091
+  date: "2026-12-09"
+  area: rent-arrears
+  title: The words for adding a payment
+  decision: "The rent statement page tells the claimant to select 'Add a payment', but the link reads 'Add payment'. To decide: which wording to use."
+  outcome: open-question
+  ref: HDPI-10060
+
+- id: DEC-092
+  date: "2026-12-09"
+  area: rent-arrears
+  title: Change links on a rent statement period
+  decision: "Each period of a created rent statement has a 'Change' link for the rent due and one for each payment, which are easy to confuse. To decide: whether the links say what they change, such as 'Change rent due' and 'Change payment'."
+  outcome: open-question
+  ref: HDPI-10060
