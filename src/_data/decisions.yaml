@@ -604,7 +604,7 @@
   date: "2026-12-08"
   area: rent-arrears
   title: A legal representative uploads the rent statement
-  decision: "A legal representative making a claim for a private landlord uploads the rent statement. They can't create one by entering the rent and payments."
+  decision: "A legal representative making a claim for a private landlord uploads the rent statement. They can't create one by entering the rent and payments. Landlords making their own claim in the private landlord journey can still create a rent statement."
   outcome: fix
 
 - id: DEC-081
