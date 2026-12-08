@@ -2,7 +2,7 @@
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { buildModel, twgQuery, type Config, type Issue } from '../scripts/lib/roadmap-runner.ts'
-import { itemRows, toSnapshot, withoutChannelLabel } from '../scripts/lib/snapshot.ts'
+import { itemRows, toSnapshot, withoutChannelLabel, withoutDuplicates } from '../scripts/lib/snapshot.ts'
 
 const CFG: Config = {
   title: 'Test roadmap', project: 'HDPI', jira_url: 'https://jira.example/', start: '2026-11-02',
@@ -166,5 +166,12 @@ describe('withoutChannelLabel', () => {
     assert.deepEqual(out.map((i) => i.summary), [
       'Private Landlord - Make a possession claim online', 'CUI counterclaim, standalone', 'Private Landlord - Enforce',
     ])
+  })
+})
+
+describe('withoutDuplicates', () => {
+  test('leaves out the tickets closed as duplicates', () => {
+    const out = withoutDuplicates([issue('HDPI-1'), issue('HDPI-2', { status: DONE }), issue('HDPI-3')], new Set(['HDPI-2']))
+    assert.deepEqual(out.map((i) => i.key), ['HDPI-1', 'HDPI-3'])
   })
 })

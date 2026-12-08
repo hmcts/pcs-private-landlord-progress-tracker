@@ -152,3 +152,8 @@ export function toSnapshot(cfg: Config, m: Model, generatedAt: Date): Snapshot {
 export function withoutChannelLabel(issues: Issue[]): Issue[] {
   return issues.map((i) => (i.issuetype.name === 'Epic' ? { ...i, summary: i.summary.replace(/^CUI\s+/, '') } : i))
 }
+
+/** Leaves out tickets closed as duplicates, which would otherwise show as done work. */
+export function withoutDuplicates(issues: Issue[], duplicates: Set<string>): Issue[] {
+  return issues.filter((i) => !duplicates.has(i.key))
+}

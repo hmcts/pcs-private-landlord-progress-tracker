@@ -11,8 +11,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { inside } from './lib/paths.ts'
-import { buildModel, fetchIssues, loadConfig, renderPdf } from './lib/roadmap-runner.ts'
-import { toSnapshot, withoutChannelLabel } from './lib/snapshot.ts'
+import { buildModel, fetchIssues, loadConfig, renderPdf, twgQuery } from './lib/roadmap-runner.ts'
+import { toSnapshot, withoutChannelLabel, withoutDuplicates } from './lib/snapshot.ts'
 import { publicRunner } from './public-twg.ts'
 
 const { values } = parseArgs({
@@ -26,8 +26,13 @@ const now = new Date()
 const today = values.today ?? now.toISOString().slice(0, 10)
 if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`--today must be YYYY-MM-DD, got "${today}"`)
 const cfg = loadConfig(values.config!)
-const fetched = fetchIssues(cfg, publicRunner())
-const issues = withoutChannelLabel(fetched.issues)
+const run = publicRunner()
+const fetched = fetchIssues(cfg, run)
+const epicKeys = fetched.issues.filter((i) => i.issuetype.name === 'Epic').map((i) => i.key)
+const duplicates = new Set(epicKeys.length
+  ? twgQuery(`parent in (${epicKeys.join(',')}) AND resolution = Duplicate`, run, 'summary').map((i) => i.key)
+  : [])
+const issues = withoutChannelLabel(withoutDuplicates(fetched.issues, duplicates))
 const { epics } = fetched
 const model = buildModel(cfg, issues, today)
 const snapshot = toSnapshot(cfg, model, now)
