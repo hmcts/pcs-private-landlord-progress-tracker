@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "generatedAt": "2026-12-08T13:43:15.173Z",
+  "generatedAt": "2026-12-08T16:35:32.821Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -24,8 +24,8 @@
           "derived": 0,
           "total": 46,
           "counts": {
-            "done": 13,
-            "indeterminate": 26,
+            "done": 17,
+            "indeterminate": 22,
             "new": 7
           },
           "clashes": [],
@@ -154,8 +154,8 @@
               "key": "HDPI-10052",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10052",
               "summary": "11. Tenancy or licence type, start date and agreement upload",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-16",
               "due": "2026-12-17",
               "forecast": false
@@ -164,8 +164,8 @@
               "key": "HDPI-10053",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10053",
               "summary": "12. Grounds for possession",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-18",
               "due": "2027-01-05",
               "forecast": false
@@ -174,8 +174,8 @@
               "key": "HDPI-10054",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10054",
               "summary": "13. Reason for each ground and check your answers for tenancy and grounds",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-06",
               "due": "2027-01-07",
               "forecast": false
@@ -224,7 +224,7 @@
               "key": "HDPI-10057",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10057",
               "summary": "16. Rent amount, how often it is paid and the rent due day",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2027-01-08",
               "due": "2027-01-11",
@@ -234,8 +234,8 @@
               "key": "HDPI-10225",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10225",
               "summary": "16. Grounds for possession on an excluded tenancy",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-05",
               "due": "2027-01-06",
               "forecast": false
@@ -254,7 +254,7 @@
               "key": "HDPI-10058",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10058",
               "summary": "17. Rent arrears on the notice date and today, and how they are proved",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2027-01-11",
               "due": "2027-01-12",
@@ -274,7 +274,7 @@
               "key": "HDPI-10060",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10060",
               "summary": "19. Table rent history: statement period, rent periods and payments",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2027-01-12",
               "due": "2027-01-14",
@@ -284,7 +284,7 @@
               "key": "HDPI-10061",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10061",
               "summary": "20. Money judgment, steps to recover the arrears and check your answers",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2027-01-14",
               "due": "2027-01-14",
@@ -809,7 +809,7 @@
     "epics": 3,
     "epicsDone": 0,
     "items": 73,
-    "itemsDone": 13,
+    "itemsDone": 17,
     "undated": 0
   }
 }
