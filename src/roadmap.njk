@@ -11,7 +11,6 @@ description: The tickets in the epics labelled PrivateLandlord in the HDPI Jira 
 {% if roadmap.pdf %}<p class="govuk-body"><a class="govuk-link" href="/roadmap/roadmap.pdf" download>Download the A3 roadmap poster, with each epic's stories and tasks (PDF)</a></p>{% endif %}
 
 <div class="app-chart">{{ roadmap.svg }}</div>
-<div class="govuk-inset-text">Tickets drawn with a <strong>dashed outline and a paler fill</strong> are a <strong>forecast</strong>, not a plan. They have no start and due dates in Jira yet, so they are spread evenly, end to end and in ticket-number order, across the whole timeline ({{ s.start | date }} to {{ s.end | date }}). They will move to their real dates once those are set in Jira.</div>
 
 <h2 class="govuk-heading-l">Tickets</h2>
 {% for r in roadmap.rows %}
