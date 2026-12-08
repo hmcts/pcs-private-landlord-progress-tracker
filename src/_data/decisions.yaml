@@ -5,7 +5,7 @@
 # - id: DEC-001                # DEC- then a number (D- is taken by RAID dependencies)
 #   date: "2026-11-11"         # when the decision was made
 #   area: journey              # eligibility | about-you | defendants | tenancy-and-grounds | notice |
-#                              # rent-arrears | check-and-submit | pay | journey | other
+#                              # rent-arrears | check-and-submit | pay | journey | respond-to-claim | other
 #   title: Short, plain statement of what the decision is about
 #   decision: One or two sentences saying what was decided
 #   outcome: fix               # fix | keep | open-question
@@ -612,4 +612,81 @@
   area: eligibility
   title: What the private landlord journey tells a solicitor
   decision: "The private landlord journey sends a solicitor making a claim to MyHMCTS. To decide: the wording of that page once legal representatives can make private landlord claims in MyHMCTS, and when it can go live."
+  outcome: open-question
+
+- id: DEC-082
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: A defendant whose legal representative is not filling in the response
+  decision: "The legal representative question asks whether the defendant has, or intends to appoint, a legal representative, and then whether that representative will fill in the response. To decide: the final wording of the question, and what a defendant sees when they have a representative who is not filling in the response."
+  outcome: open-question
+
+- id: DEC-083
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Disputing other parts of the claim
+  decision: "The defendant can write their defence or upload one that includes a statement of truth. To decide: the No answer, which the design does not show; whether the later upload page still applies when a defence has been uploaded; the 6,500 character limit; and whether a claim with only rent arrears grounds skips the page."
+  outcome: open-question
+
+- id: DEC-084
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Payments made since the claim
+  decision: "The social landlord response asks whether the defendant has paid any money to the claimant since the claim was made. The private landlord design asks only about agreements to repay. To decide: whether to ask about payments made."
+  outcome: open-question
+
+- id: DEC-085
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Household and circumstances are optional
+  decision: "The defendant can now choose not to give details of their household and circumstances, but the page still says they must answer these questions. To decide: the page wording."
+  outcome: open-question
+
+- id: DEC-086
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The breathing space question
+  decision: "A new question asks a defendant facing a rent arrears claim whether they are in a breathing space (debt respite scheme). To decide: where it goes in the response, and whether the start date and details are asked only when the answer is Yes."
+  outcome: open-question
+
+- id: DEC-087
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Contact by text message
+  decision: "Check your answers shows whether the defendant is happy to be contacted by text message, but no page in the design asks it. To decide: whether to ask the text message question."
+  outcome: open-question
+
+- id: DEC-088
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: A response for a property in Wales
+  decision: "The 42-day limit on exceptional hardship and the tenancy deposit example are English law, and the design has none of the questions the social landlord response asks for a property in Wales. To decide: the Wales content and whether those questions are needed."
+  outcome: open-question
+
+- id: DEC-089
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Mortgage provider on the notice page
+  decision: "The notice page describes a notice as coming from your landlord or mortgage provider. To decide: whether to remove the mortgage provider wording for a landlord claim."
+  outcome: open-question
+
+- id: DEC-090
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Confirmation email for a defendant who chose post
+  decision: "The response submitted page says a confirmation email has been sent, even if the defendant chose to get updates by post only. To decide: what the page says to them."
+  outcome: open-question
+
+- id: DEC-091
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The private landlord tenancy types in the response
+  decision: "The defendant is asked whether the tenancy type the claimant gave is correct. To decide: how the private landlord tenancy types (assured, regulated, excluded and other) are shown, and whether an excluded tenancy or licence changes any page."
+  outcome: open-question
+
+- id: DEC-092
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The rest of check your answers and the statement of truth
+  decision: "The design for check your answers shows only the first three sections. To decide: the remaining sections and the statement of truth."
   outcome: open-question
