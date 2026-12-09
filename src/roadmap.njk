@@ -12,6 +12,18 @@ description: The tickets in the epics labelled PrivateLandlord in the HDPI Jira 
 
 <div class="app-chart">{{ roadmap.svg }}</div>
 
+{% if roadmap.storyBurndown %}
+<h2 class="govuk-heading-l">Story burn-down</h2>
+<p class="govuk-body">Stories and tasks across all epics still to do, from 1 December 2026 to 1 April 2027. The dotted line runs from the items left on 1 December to none on 1 April. The line rises when new items are added.</p>
+<div class="app-chart">{{ roadmap.storyBurndown }}</div>
+{% endif %}
+
+{% if roadmap.bugBurndown %}
+<h2 class="govuk-heading-l">Bug burn-down</h2>
+<p class="govuk-body">Private Landlord bugs still to do, from 1 December 2026 to 1 April 2027. The line rises when new bugs are raised and falls as they are fixed.</p>
+<div class="app-chart">{{ roadmap.bugBurndown }}</div>
+{% endif %}
+
 <h2 class="govuk-heading-l">Tickets</h2>
 {% for r in roadmap.rows %}
 <h3 class="govuk-heading-m"><a class="govuk-link" href="{{ r.url }}">{{ r.key }}</a> {{ r.summary }}</h3>
@@ -51,17 +63,5 @@ description: The tickets in the epics labelled PrivateLandlord in the HDPI Jira 
 <ul class="govuk-list govuk-list--bullet">
 {% for r in roadmap.rows %}{% if not r.start %}<li><a class="govuk-link" href="{{ r.url }}">{{ r.key }}</a> {{ r.summary }}</li>{% endif %}
 {% endfor %}</ul>
-{% endif %}
-
-{% if roadmap.storyBurndown %}
-<h2 class="govuk-heading-l">Story burn-down</h2>
-<p class="govuk-body">Stories and tasks across all epics still to do, from 1 December 2026 to 1 April 2027. The dotted line runs from the items left on 1 December to none on 1 April. The line rises when new items are added.</p>
-<div class="app-chart">{{ roadmap.storyBurndown }}</div>
-{% endif %}
-
-{% if roadmap.bugBurndown %}
-<h2 class="govuk-heading-l">Bug burn-down</h2>
-<p class="govuk-body">Private Landlord bugs still to do, from 1 December 2026 to 1 April 2027. The line rises when new bugs are raised and falls as they are fixed.</p>
-<div class="app-chart">{{ roadmap.bugBurndown }}</div>
 {% endif %}
 {% endif %}
