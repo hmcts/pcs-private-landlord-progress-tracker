@@ -23,7 +23,7 @@ decisions. It's published with GitHub Pages and rebuilt every weekday morning.
    cft-workspace uses (`npm run fetch`). It uses `scripts/lib/roadmap-runner.ts`, a copy of
    the generator behind cft-workspace's `/pcs:roadmap` poster. It saves
    `data/snapshots/<date>.json` and commits it. The site is built only from these
-   snapshots, and together they give the burn-down chart.
+   snapshots, and together they give the story and bug burn-down charts.
 2. Updates the QA readiness report of each active release on Confluence (below).
 3. Builds the site with Eleventy and the [GOV.UK Eleventy plugin](https://govuk-eleventy-plugin.x-govuk.org/),
    and deploys it to GitHub Pages.

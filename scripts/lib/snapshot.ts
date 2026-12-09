@@ -2,7 +2,7 @@
 //
 // The site is built only from snapshots, never from raw Jira, so this is the one place that
 // decides what reaches the public: epic key, summary, status, dates and child-item counts; each
-// child ticket's key, summary (title), status and dates; and for links to other Jira projects
+// child ticket's key, summary (title), issue type, status and dates; and for links to other Jira projects
 // only the linked key, its status and the link wording. Descriptions, comments, assignees and
 // every other field are never kept.
 
@@ -12,6 +12,7 @@ export interface ItemRow {
   key: string
   url: string
   summary: string
+  type: string // Jira issue type, e.g. Story, Task or Bug
   status: string
   category: string // new | indeterminate | done
   start: string
@@ -83,7 +84,7 @@ export function itemRows(children: Issue[], start: string, end: string, browse: 
   return work.map(({ issue: c, key, summary }) => {
     const f = forecast.get(key)
     return {
-      key, url: browse(key), summary, status: c.status.name, category: c.status.statusCategory.key,
+      key, url: browse(key), summary, type: c.issuetype.name, status: c.status.name, category: c.status.statusCategory.key,
       start: f ? f.start : c.customfield_10015!.slice(0, 10),
       due: f ? f.due : c.duedate!.slice(0, 10),
       forecast: !!f,

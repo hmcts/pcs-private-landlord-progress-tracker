@@ -182,11 +182,27 @@ export function roadmapSvg(s: Snapshot, today: string): string {
 
 export interface BurnupPoint { date: string; items: number; itemsDone: number }
 
-/**
- * Child items not yet done, from `start` to `end`, with a dotted line from the items left on the first
- * day to none on the last.
- */
-export function burndownSvg(points: BurnupPoint[], start = '2026-12-01', end = '2027-04-01'): string {
+/** Items and done items in each snapshot, counting only the tickets `keep` accepts. */
+export function burndownPoints(snapshots: Snapshot[], keep: (i: ItemRow) => boolean): BurnupPoint[] {
+  return snapshots.map((s) => {
+    const items = s.lanes.flatMap((l) => l.rows.flatMap((r) => r.items ?? [])).filter(keep)
+    return { date: s.date, items: items.length, itemsDone: items.filter((i) => i.category === 'done').length }
+  })
+}
+
+export interface BurndownOptions {
+  id: string
+  title: string
+  noun: string // what is counted, e.g. "stories and tasks"
+  colour: string
+  trend: boolean // draw a dotted line from the items left on the first day to none on the last
+  start?: string
+  end?: string
+}
+
+/** Items not yet done, from `start` to `end`. */
+export function burndownSvg(points: BurnupPoint[], o: BurndownOptions): string {
+  const { id, title, noun, colour, trend, start = '2026-12-01', end = '2027-04-01' } = o
   const W = 960
   const H = 260
   const L = 48
@@ -208,17 +224,20 @@ export function burndownSvg(points: BurnupPoint[], start = '2026-12-01', end = '
   }
   out.push(`<text x="${L}" y="${H - 8}" font-size="12" fill="${SUB}">${fmtDate(start)}</text>`,
     `<text x="${R}" y="${H - 8}" text-anchor="end" font-size="12" fill="${SUB}">${fmtDate(end)}</text>`)
-  if (shown.length) {
+  if (shown.length && trend) {
     out.push(`<path d="M${px(start)} ${py(left(shown[0]))} L${px(end)} ${py(0)}" fill="none" stroke="${SUB}" ` +
-      `stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`,
-      `<path d="${shown.map((p, i) => `${i ? 'L' : 'M'}${px(p.date)} ${py(left(p))}`).join(' ')}" fill="none" ` +
-      `stroke="#1d70b8" stroke-width="3"/>`)
+      `stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`)
+  }
+  if (shown.length) {
+    out.push(`<path d="${shown.map((p, i) => `${i ? 'L' : 'M'}${px(p.date)} ${py(left(p))}`).join(' ')}" fill="none" ` +
+      `stroke="${colour}" stroke-width="3"/>`)
   }
   const last = shown.at(-1)
-  const desc = last
-    ? `On ${fmtDate(last.date)}, ${left(last)} of ${last.items} child items were still to do, against a target of none by ${fmtDate(end)}.`
-    : `No snapshots between ${fmtDate(start)} and ${fmtDate(end)}.`
+  const desc = !last
+    ? `No snapshots between ${fmtDate(start)} and ${fmtDate(end)}.`
+    : `On ${fmtDate(last.date)}, ${left(last)} of ${last.items} ${noun} were still to do` +
+      (trend ? `, against a target of none by ${fmtDate(end)}.` : '.')
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" ` +
-    `aria-labelledby="burndown-title burndown-desc" ${FONT}><title id="burndown-title">Burn-down</title>` +
-    `<desc id="burndown-desc">${esc(desc)}</desc>${out.join('')}</svg>`
+    `aria-labelledby="${id}-title ${id}-desc" ${FONT}><title id="${id}-title">${esc(title)}</title>` +
+    `<desc id="${id}-desc">${esc(desc)}</desc>${out.join('')}</svg>`
 }

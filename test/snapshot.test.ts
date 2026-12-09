@@ -55,8 +55,8 @@ describe('toSnapshot', () => {
     const items = s.lanes[0].rows.find((x) => x.key === 'HDPI-1')!.items!
     assert.deepEqual(items.map((i) => i.key), ['HDPI-12', 'HDPI-11'])
     assert.deepEqual(Object.keys(items[0]).sort(),
-      ['category', 'due', 'forecast', 'key', 'start', 'status', 'summary', 'url'])
-    assert.deepEqual(items[1], { key: 'HDPI-11', url: 'https://jira.example/browse/HDPI-11', summary: '2. Child ticket title',
+      ['category', 'due', 'forecast', 'key', 'start', 'status', 'summary', 'type', 'url'])
+    assert.deepEqual(items[1], { key: 'HDPI-11', url: 'https://jira.example/browse/HDPI-11', summary: '2. Child ticket title', type: 'Story',
       status: 'Done', category: 'done', start: '2026-12-17', due: '2027-01-31', forecast: true })
     assert.deepEqual(s.lanes[0].rows.find((x) => x.key === 'HDPI-3')!.items, [])
   })
@@ -122,7 +122,7 @@ describe('itemRows', () => {
       child('HDPI-2', '2. Start only', { customfield_10015: '2026-11-16' }),
       child('HDPI-3', '3. Undated'),
     ], '2026-11-02', '2027-03-31', browse)
-    assert.deepEqual(rows[0], { key: 'HDPI-1', url: browse('HDPI-1'), summary: '1. Dated', status: 'New', category: 'new',
+    assert.deepEqual(rows[0], { key: 'HDPI-1', url: browse('HDPI-1'), summary: '1. Dated', type: 'Story', status: 'New', category: 'new',
       start: '2026-11-16', due: '2026-11-27', forecast: false })
     assert.deepEqual(rows.slice(1).map((r) => [r.key, r.start, r.due, r.forecast]),
       [['HDPI-2', '2026-11-02', '2027-01-15', true], ['HDPI-3', '2027-01-16', '2027-03-31', true]])
