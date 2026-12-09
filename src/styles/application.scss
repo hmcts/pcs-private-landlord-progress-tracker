@@ -37,3 +37,8 @@
 .app-qa-table {
   overflow-wrap: break-word;
 }
+
+// Separates each section from the one above it; a heading's own margin is only below it.
+* + h2.govuk-heading-l {
+  @include govuk.govuk-responsive-margin(7, "top");
+}
