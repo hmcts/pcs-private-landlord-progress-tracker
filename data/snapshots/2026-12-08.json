@@ -1011,6 +1011,92 @@
   "clashes": [],
   "withdrawn": [],
   "dependencies": [],
+  "bugs": [
+    {
+      "key": "HDPI-10423",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10423",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10424",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10424",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10425",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10425",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10426",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10426",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10427",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10427",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10428",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10428",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10429",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10429",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10452",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10452",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10453",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10453",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10454",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10454",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10455",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10455",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10456",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10456",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10457",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10457",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10458",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10458",
+      "status": "New",
+      "category": "new"
+    }
+  ],
   "totals": {
     "epics": 3,
     "epicsDone": 0,

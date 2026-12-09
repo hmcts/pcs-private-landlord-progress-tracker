@@ -1,7 +1,7 @@
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { EpicRow, ItemRow, Snapshot } from '../scripts/lib/snapshot.ts'
-import { burndownPoints, burndownSvg, esc, fmtDate, roadmapSvg, type BurndownOptions } from '../scripts/lib/svg.ts'
+import { bugPoints, burndownPoints, burndownSvg, esc, fmtDate, roadmapSvg, type BurndownOptions } from '../scripts/lib/svg.ts'
 
 function row(key: string, p: Partial<EpicRow> = {}): EpicRow {
   return { key, url: `https://jira.example/browse/${key}`, summary: `${key} summary`, status: 'New', category: 'new',
@@ -105,6 +105,19 @@ describe('burndownSvg', () => {
     assert.match(svg, /aria-labelledby="bug-burndown-title bug-burndown-desc"/)
     assert.match(svg, /On 8 Dec 2026, 2 of 3 bugs were still to do\.</)
   })
+})
+
+test('bugPoints counts labelled bugs and bugs under epics once each', () => {
+  const bug = (key: string, category = 'new') => ({ key, url: '', status: '', category })
+  const snapshots: Snapshot[] = [
+    { ...snap([row('HDPI-1', { items: [item('HDPI-11'), item('HDPI-12', { type: 'Bug', category: 'done' })] })]), date: '2026-12-01',
+      bugs: [bug('HDPI-12', 'done'), bug('HDPI-50'), bug('HDPI-51', 'done')] },
+    { ...snap([row('HDPI-1')]), date: '2026-11-20' },
+  ]
+  assert.deepEqual(bugPoints(snapshots), [
+    { date: '2026-12-01', items: 3, itemsDone: 2 },
+    { date: '2026-11-20', items: 0, itemsDone: 0 },
+  ])
 })
 
 describe('burndownPoints', () => {

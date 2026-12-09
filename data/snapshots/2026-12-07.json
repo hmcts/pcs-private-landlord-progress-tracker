@@ -878,6 +878,50 @@
   "clashes": [],
   "withdrawn": [],
   "dependencies": [],
+  "bugs": [
+    {
+      "key": "HDPI-10423",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10423",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10424",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10424",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10425",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10425",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10426",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10426",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10427",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10427",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10428",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10428",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10429",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10429",
+      "status": "New",
+      "category": "new"
+    }
+  ],
   "totals": {
     "epics": 3,
     "epicsDone": 0,

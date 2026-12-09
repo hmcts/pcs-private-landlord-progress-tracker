@@ -190,6 +190,21 @@ export function burndownPoints(snapshots: Snapshot[], keep: (i: ItemRow) => bool
   })
 }
 
+/**
+ * Bugs and done bugs in each snapshot: those fetched by label plus any Bug under an epic, each
+ * counted once.
+ */
+export function bugPoints(snapshots: Snapshot[]): BurnupPoint[] {
+  return snapshots.map((s) => {
+    const done = new Map<string, boolean>()
+    for (const b of s.bugs ?? []) done.set(b.key, b.category === 'done')
+    for (const i of s.lanes.flatMap((l) => l.rows.flatMap((r) => r.items ?? []))) {
+      if (i.type === 'Bug') done.set(i.key, i.category === 'done')
+    }
+    return { date: s.date, items: done.size, itemsDone: [...done.values()].filter(Boolean).length }
+  })
+}
+
 export interface BurndownOptions {
   id: string
   title: string

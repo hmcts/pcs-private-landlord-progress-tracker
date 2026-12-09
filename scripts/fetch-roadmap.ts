@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { inside } from './lib/paths.ts'
-import { buildModel, fetchIssues, loadConfig, renderPdf, twgQuery } from './lib/roadmap-runner.ts'
+import { bugJql, buildModel, fetchIssues, loadConfig, renderPdf, twgQuery } from './lib/roadmap-runner.ts'
 import { toSnapshot, withoutChannelLabel, withoutDuplicates } from './lib/snapshot.ts'
 import { publicRunner } from './public-twg.ts'
 
@@ -35,7 +35,8 @@ const duplicates = new Set(epicKeys.length
 const issues = withoutChannelLabel(withoutDuplicates(fetched.issues, duplicates))
 const { epics } = fetched
 const model = buildModel(cfg, issues, today)
-const snapshot = toSnapshot(cfg, model, now)
+const bugs = twgQuery(bugJql(cfg), run, 'status')
+const snapshot = toSnapshot(cfg, model, now, bugs)
 
 mkdirSync('data/snapshots', { recursive: true })
 const out = inside('data/snapshots', join('data/snapshots', `${today}.json`))
@@ -46,5 +47,5 @@ await renderPdf(model, 'build/roadmap.pdf')
 
 const t = snapshot.totals
 console.error(`${epics} epics fetched, ${t.epics} on the roadmap, ${t.undated} undated, ` +
-  `${snapshot.clashes.length} clashes, ${snapshot.dependencies.length} external dependencies`)
+  `${snapshot.clashes.length} clashes, ${snapshot.dependencies.length} external dependencies, ${bugs.length} bugs`)
 console.log(out)

@@ -2,12 +2,10 @@
 // The latest snapshot drives the Roadmap and Overview pages; all of them
 // together give the story and bug burn-downs.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { burndownPoints, burndownSvg, roadmapSvg } from '../../scripts/lib/svg.ts'
+import { bugPoints, burndownPoints, burndownSvg, roadmapSvg } from '../../scripts/lib/svg.ts'
 
 const DIR = 'data/snapshots'
 const STALE_AFTER_DAYS = 3 // the job runs Mon–Fri, so allow for a weekend
-
-const isBug = (i) => i.type === 'Bug'
 
 export default function () {
   const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort() : []
@@ -17,8 +15,8 @@ export default function () {
   const latest = snapshots.at(-1)
   const today = new Date().toISOString().slice(0, 10)
   const ageDays = (Date.now() - Date.parse(latest.generatedAt)) / 86_400_000
-  const stories = burndownPoints(snapshots, (i) => !isBug(i))
-  const bugs = burndownPoints(snapshots, isBug)
+  const stories = burndownPoints(snapshots, (i) => i.type !== 'Bug')
+  const bugs = bugPoints(snapshots)
 
   return {
     latest,

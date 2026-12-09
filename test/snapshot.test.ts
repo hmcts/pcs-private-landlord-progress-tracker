@@ -1,7 +1,7 @@
 // Runs the real generator's buildModel.
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildModel, twgQuery, type Config, type Issue } from '../scripts/lib/roadmap-runner.ts'
+import { bugJql, buildModel, twgQuery, type Config, type Issue } from '../scripts/lib/roadmap-runner.ts'
 import { itemRows, toSnapshot, withoutChannelLabel, withoutDuplicates } from '../scripts/lib/snapshot.ts'
 
 const CFG: Config = {
@@ -76,6 +76,15 @@ describe('toSnapshot', () => {
   test('lists links to other Jira projects only', () => {
     assert.deepEqual(s.dependencies, [{ epic: 'HDPI-1', relation: 'is blocked by', linked: 'RDCC-7',
       linkedUrl: 'https://jira.example/browse/RDCC-7', linkedStatus: 'In Review', linkedCategory: 'indeterminate' }])
+  })
+
+  test('keeps only each bug\'s key, link and status', () => {
+    const withBugs = toSnapshot(CFG, buildModel(CFG, backlog(), '2026-11-20'), new Date('2026-11-20T06:00:00Z'), [
+      issue('HDPI-50', { issuetype: { name: 'Bug' }, summary: 'A detailed defect', status: DONE }),
+    ])
+    assert.deepEqual(withBugs.bugs, [{ key: 'HDPI-50', url: 'https://jira.example/browse/HDPI-50', status: 'Done', category: 'done' }])
+    assert.ok(!JSON.stringify(withBugs).includes('A detailed defect'))
+    assert.deepEqual(s.bugs, [])
   })
 
   test('dates the snapshot', () => {
@@ -174,4 +183,9 @@ describe('withoutDuplicates', () => {
     const out = withoutDuplicates([issue('HDPI-1'), issue('HDPI-2', { status: DONE }), issue('HDPI-3')], new Set(['HDPI-2']))
     assert.deepEqual(out.map((i) => i.key), ['HDPI-1', 'HDPI-3'])
   })
+})
+
+test('bugJql asks for every bug with a lane label, leaving out duplicates', () => {
+  assert.equal(bugJql(CFG), 'project = HDPI AND issuetype = Bug AND labels in ("PrivateLandlord") ' +
+    'AND (resolution is EMPTY OR resolution != Duplicate) ORDER BY key')
 })

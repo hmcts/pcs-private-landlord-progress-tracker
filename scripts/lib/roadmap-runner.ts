@@ -301,6 +301,12 @@ export function epicJql(cfg: Config): string {
   return `project = ${cfg.project} AND issuetype = Epic AND labels in (${labels}) ORDER BY key`
 }
 
+/** Bugs carrying any lane label, leaving out those closed as duplicates. */
+export function bugJql(cfg: Config): string {
+  const labels = [...new Set(cfg.lanes.map((l) => l.label))].sort(byCodeUnit).map((l) => `"${l}"`).join(', ')
+  return `project = ${cfg.project} AND issuetype = Bug AND labels in (${labels}) AND (resolution is EMPTY OR resolution != Duplicate) ORDER BY key`
+}
+
 export function fetchIssues(cfg: Config, run: TwgRunner = defaultRunner): { issues: Issue[]; epics: number } {
   const epics = twgQuery(epicJql(cfg), run)
   const keys = epics.map((e) => e.key)

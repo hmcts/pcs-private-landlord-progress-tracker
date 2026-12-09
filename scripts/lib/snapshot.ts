@@ -2,8 +2,9 @@
 //
 // The site is built only from snapshots, never from raw Jira, so this is the one place that
 // decides what reaches the public: epic key, summary, status, dates and child-item counts; each
-// child ticket's key, summary (title), issue type, status and dates; and for links to other Jira projects
-// only the linked key, its status and the link wording. Descriptions, comments, assignees and
+// child ticket's key, summary (title), issue type, status and dates; each bug's key and status,
+// but not its summary, which can describe a defect in detail; and for links to other Jira
+// projects only the linked key, its status and the link wording. Descriptions, comments, assignees and
 // every other field are never kept.
 
 import { addDays, clean, daysBetween, ticketOrder, type Config, type Issue, type Model } from './roadmap-runner.ts'
@@ -35,6 +36,13 @@ export interface EpicRow {
   items?: ItemRow[] // child tickets, excluding Tests; absent from snapshots taken before tickets were published
 }
 
+export interface BugRow {
+  key: string
+  url: string
+  status: string
+  category: string // new | indeterminate | done
+}
+
 export interface Dependency {
   epic: string
   relation: string // e.g. "is blocked by"
@@ -56,6 +64,7 @@ export interface Snapshot {
   clashes: { n: number; before: string; after: string; beforeDue: string; afterStart: string }[]
   withdrawn: string[]
   dependencies: Dependency[]
+  bugs?: BugRow[] // bugs carrying a lane label, whether or not they sit under an epic
   totals: { epics: number; epicsDone: number; items: number; itemsDone: number; undated: number }
 }
 
@@ -92,7 +101,7 @@ export function itemRows(children: Issue[], start: string, end: string, browse: 
   })
 }
 
-export function toSnapshot(cfg: Config, m: Model, generatedAt: Date): Snapshot {
+export function toSnapshot(cfg: Config, m: Model, generatedAt: Date, bugs: Issue[] = []): Snapshot {
   const browse = (key: string) => `${m.jiraUrl.replace(/\/$/, '')}/browse/${key}`
   const clashes = m.clashes.map(([before, after], i) => ({
     n: i + 1, before, after, beforeDue: m.dates.get(before)!.due!, afterStart: m.dates.get(after)!.start!,
@@ -139,6 +148,7 @@ export function toSnapshot(cfg: Config, m: Model, generatedAt: Date): Snapshot {
     generatedAt: generatedAt.toISOString(),
     title: m.title, project: m.project, jiraUrl: m.jiraUrl, start: m.start, end: m.end,
     lanes, clashes, withdrawn: m.withdrawn, dependencies,
+    bugs: bugs.map((b) => ({ key: b.key, url: browse(b.key), status: b.status.name, category: b.status.statusCategory.key })),
     totals: {
       epics: rows.length,
       epicsDone: rows.filter((r) => r.category === 'done').length,

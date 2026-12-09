@@ -878,6 +878,7 @@
   "clashes": [],
   "withdrawn": [],
   "dependencies": [],
+  "bugs": [],
   "totals": {
     "epics": 3,
     "epicsDone": 0,
