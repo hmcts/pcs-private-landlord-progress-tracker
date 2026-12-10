@@ -608,18 +608,18 @@
   outcome: fix
 
 - id: DEC-081
-  date: "2026-12-08"
+  date: "2026-12-10"
   area: eligibility
   title: What the private landlord journey tells a solicitor
-  decision: "The private landlord journey sends a solicitor making a claim to MyHMCTS. To decide: the wording of that page once legal representatives can make private landlord claims in MyHMCTS, and when it can go live."
-  outcome: open-question
+  decision: "The page stays as it is. It sends a solicitor making a private landlord claim to MyHMCTS, where legal representatives can now make claims for private landlords."
+  outcome: keep
 
 - id: DEC-082
-  date: "2026-12-08"
+  date: "2026-12-10"
   area: respond-to-claim
   title: A defendant whose legal representative is not filling in the response
-  decision: "The legal representative question asks whether the defendant has, or intends to appoint, a legal representative, and then whether that representative will fill in the response. To decide: the final wording of the question, and what a defendant sees when they have a representative who is not filling in the response."
-  outcome: open-question
+  decision: "Closed with no change: the legal representative questions stay as they are in the response."
+  outcome: keep
 
 - id: DEC-083
   date: "2026-12-08"
@@ -650,25 +650,25 @@
   outcome: open-question
 
 - id: DEC-087
-  date: "2026-12-08"
+  date: "2026-12-10"
   area: respond-to-claim
   title: Contact by text message
-  decision: "Check your answers shows whether the defendant is happy to be contacted by text message, but no page in the design asks it. To decide: whether to ask the text message question."
-  outcome: open-question
+  decision: "Closed with no change: the text message contact answer stays as it is in the response."
+  outcome: keep
 
 - id: DEC-088
-  date: "2026-12-08"
+  date: "2026-12-10"
   area: respond-to-claim
   title: A response for a property in Wales
-  decision: "The 42-day limit on exceptional hardship and the tenancy deposit example are English law, and the design has none of the questions the social landlord response asks for a property in Wales. To decide: the Wales content and whether those questions are needed."
-  outcome: open-question
+  decision: "Closed with no change to the response for a property in Wales."
+  outcome: keep
 
 - id: DEC-089
-  date: "2026-12-08"
+  date: "2026-12-10"
   area: respond-to-claim
   title: Mortgage provider on the notice page
-  decision: "The notice page describes a notice as coming from your landlord or mortgage provider. To decide: whether to remove the mortgage provider wording for a landlord claim."
-  outcome: open-question
+  decision: "Closed with no change: the notice page wording stays as it is."
+  outcome: keep
 
 - id: DEC-090
   date: "2026-12-08"
