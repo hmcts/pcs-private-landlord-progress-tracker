@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T06:06:46.304Z",
+  "generatedAt": "2026-12-10T20:31:25.726Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -22,9 +22,9 @@
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 47,
+          "total": 48,
           "counts": {
-            "done": 18,
+            "done": 19,
             "indeterminate": 21,
             "new": 8
           },
@@ -486,8 +486,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10076",
               "summary": "Citizen \"claim saved for later\" email",
               "type": "Task",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-27",
               "due": "2027-01-27",
               "forecast": false
@@ -544,6 +544,17 @@
               "status": "New",
               "category": "new",
               "start": "2026-11-30",
+              "due": "2027-01-29",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10539",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10539",
+              "summary": "Consolidate the private landlord and legal rep claim data models in pcs-api",
+              "type": "Task",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-30",
               "due": "2027-03-31",
               "forecast": true
             }
@@ -1135,8 +1146,8 @@
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 86,
-    "itemsDone": 18,
+    "items": 87,
+    "itemsDone": 19,
     "undated": 0
   }
 }
