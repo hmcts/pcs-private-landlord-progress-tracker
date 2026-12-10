@@ -426,11 +426,11 @@
   outcome: open-question
 
 - id: DEC-055
-  date: "2026-12-01"
+  date: "2026-12-10"
   area: eligibility
   title: How private landlords find the service
-  decision: "A GOV.UK start page is unlikely before national rollout, and private landlords are unlikely to go national in the first release, so access may follow the social landlord rollout. Decide where the service's entry point is hosted and how private landlords are given access to it."
-  outcome: open-question
+  decision: "The GOV.UK start page’s Start now button will point to this service. The service already checks the property’s postcode at the start, and will send anyone it cannot deal with yet to Possession Claim Online (PCOL). We are confirming this with the GOV.UK content team."
+  outcome: fix
 
 - id: DEC-056
   date: "2026-12-01"
@@ -545,25 +545,25 @@
   outcome: keep
 
 - id: DEC-072
-  date: "2026-12-03"
+  date: "2026-12-10"
   area: check-and-submit
   title: Underlessee and mortgagee section of the claim form for private landlords
-  decision: "The private landlord journey does not ask about underlessees or mortgagees, so the section is expected to be removed from the private landlord claim form rather than answered 'no'. The service team is checking the whole claim form against the private landlord screens and will say what to remove or add. The claim form template is not changed until then. On the afternoon call we suggested answering 'no' in the section rather than removing it. The service team will put both options to the judges, and check whether the private landlord journey asks anything the social landlord journey does not."
-  outcome: open-question
+  decision: "The private landlord journey does not ask about underlessees or mortgagees, and the section is removed from the private landlord claim. On a legal representative’s claim for a private landlord the answer is recorded as no and the pages are not shown. The service team is updating the claim form."
+  outcome: fix
 
 - id: DEC-073
-  date: "2026-12-03"
+  date: "2026-12-10"
   area: rent-arrears
   title: The rent statement is a separate document in the claim pack
-  decision: "The rent arrears the claimant enters produce their own rent statement document, sent with the claim form as a supporting document rather than printed on it. Its template is being drafted from the rent statements social landlords upload, and will go to the judiciary for review. The UCD team sent a draft template on 3 December, and the service team is sending it to the judges."
-  outcome: open-question
+  decision: "The claim pack includes a rent statement as a separate supporting document: the one the claimant uploaded, or the one the service generates from the rent arrears they entered. The template is agreed."
+  outcome: keep
 
 - id: DEC-074
-  date: "2026-12-03"
+  date: "2026-12-10"
   area: rent-arrears
   title: The manual rent statement screens are the final design
-  decision: "The screens for entering a rent statement by hand are expected to be the final design, with sign-off due on 2026-12-04."
-  outcome: open-question
+  decision: "The screens for entering a rent statement by hand are the final design and are built. The service team is signing them off from the demo video."
+  outcome: keep
 
 - id: DEC-075
   date: "2026-12-08"
