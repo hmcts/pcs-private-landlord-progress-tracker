@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generatedAt": "2026-12-11T06:05:45.192Z",
+  "generatedAt": "2026-12-11T18:04:47.453Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -22,11 +22,11 @@
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 49,
+          "total": 51,
           "counts": {
-            "done": 25,
-            "indeterminate": 15,
-            "new": 9
+            "done": 31,
+            "indeterminate": 10,
+            "new": 10
           },
           "clashes": [],
           "items": [
@@ -68,8 +68,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10222",
               "summary": "3. Type of claimant for a property in Wales",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-09",
               "due": "2026-12-09",
               "forecast": false
@@ -200,8 +200,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10055",
               "summary": "14. Notice served, notice type, date and method",
               "type": "Story",
-              "status": "In Progress",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-10",
               "due": "2026-12-10",
               "forecast": false
@@ -211,8 +211,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10224",
               "summary": "14. Occupation contract or licence for a property in Wales",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-11",
               "due": "2026-12-11",
               "forecast": false
@@ -222,8 +222,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10056",
               "summary": "15. Upload the notice and check your answers for notice",
               "type": "Story",
-              "status": "In Progress",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-14",
               "due": "2026-12-14",
               "forecast": false
@@ -233,8 +233,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10294",
               "summary": "15. Mandatory documents for a property in Wales",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-15",
               "due": "2026-12-15",
               "forecast": false
@@ -266,8 +266,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10295",
               "summary": "16. Grounds for possession for a property in Wales",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-17",
               "due": "2026-12-17",
               "forecast": false
@@ -544,7 +544,7 @@
               "status": "New",
               "category": "new",
               "start": "2026-11-30",
-              "due": "2027-01-08",
+              "due": "2026-12-23",
               "forecast": true
             },
             {
@@ -554,18 +554,40 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2027-01-09",
-              "due": "2027-02-17",
+              "start": "2026-12-24",
+              "due": "2027-01-16",
               "forecast": true
             },
             {
-              "key": "HDPI-10550",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10550",
-              "summary": "Wales private landlord journey: confirm the content marked CONTENT TBC",
+              "key": "HDPI-10551",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10551",
+              "summary": "Update the content marked TBC on the Wales pages",
               "type": "Task",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-17",
+              "due": "2027-02-09",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10561",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10561",
+              "summary": "[Make a claim – uploads] Accept every file type the document store allows, including images",
+              "type": "Story",
               "status": "New",
               "category": "new",
-              "start": "2027-02-18",
+              "start": "2027-02-10",
+              "due": "2027-03-05",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10562",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10562",
+              "summary": "[Make a claim – uploads] Tell the user when a file is empty or damaged instead of asking them to try again",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-06",
               "due": "2027-03-31",
               "forecast": true
             }
@@ -1152,13 +1174,31 @@
       "url": "https://hmcts.atlassian.net/browse/HDPI-10524",
       "status": "New",
       "category": "new"
+    },
+    {
+      "key": "HDPI-10554",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10554",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10555",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10555",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10556",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10556",
+      "status": "New",
+      "category": "new"
     }
   ],
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 88,
-    "itemsDone": 25,
+    "items": 90,
+    "itemsDone": 31,
     "undated": 0
   }
 }
