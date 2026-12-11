@@ -1,0 +1,1164 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T06:02:48.204Z",
+  "title": "PCS Private Landlord roadmap",
+  "project": "HDPI",
+  "jiraUrl": "https://hmcts.atlassian.net",
+  "start": "2026-11-30",
+  "end": "2027-03-31",
+  "lanes": [
+    {
+      "title": "Private Landlord",
+      "subtitle": "PrivateLandlord label (HDPI)",
+      "colour": "#1d70b8",
+      "rule": "PrivateLandlord",
+      "rows": [
+        {
+          "key": "HDPI-10019",
+          "url": "https://hmcts.atlassian.net/browse/HDPI-10019",
+          "summary": "Private Landlord - Make a possession claim online",
+          "status": "New",
+          "category": "new",
+          "start": "2026-12-01",
+          "due": "2027-01-29",
+          "derived": 0,
+          "total": 49,
+          "counts": {
+            "done": 25,
+            "indeterminate": 15,
+            "new": 9
+          },
+          "clashes": [],
+          "items": [
+            {
+              "key": "HDPI-10042",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10042",
+              "summary": "1. Start page, sign-in, and the private landlord and trespass checks",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-01",
+              "due": "2026-12-02",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10043",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10043",
+              "summary": "2. Property address and eligibility check",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-02",
+              "due": "2026-12-03",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10044",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10044",
+              "summary": "3. Create the claim and tell the claimant they're eligible",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-03",
+              "due": "2026-12-04",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10222",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10222",
+              "summary": "3. Type of claimant for a property in Wales",
+              "type": "Story",
+              "status": "In Review",
+              "category": "indeterminate",
+              "start": "2026-12-09",
+              "due": "2026-12-09",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10045",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10045",
+              "summary": "4. Task list showing each section of the claim and its status",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-04",
+              "due": "2026-12-07",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10046",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10046",
+              "summary": "5. Save for later, without overwriting changes made in another tab",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-07",
+              "due": "2026-12-08",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10047",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10047",
+              "summary": "6. Your details: individual or company, and the claimant's name",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-08",
+              "due": "2026-12-09",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10048",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10048",
+              "summary": "7. Contact details: postal address, email, telephone and text message",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-09",
+              "due": "2026-12-10",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10049",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10049",
+              "summary": "8. Other claimants and check your answers for About you",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-10",
+              "due": "2026-12-11",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10050",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10050",
+              "summary": "9. Defendant names and addresses for service",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-15",
+              "due": "2026-12-15",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10051",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10051",
+              "summary": "10. Add, remove and check the defendants",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-15",
+              "due": "2026-12-16",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10223",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10223",
+              "summary": "10. Additional claimants",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-11",
+              "due": "2026-12-15",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10052",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10052",
+              "summary": "11. Tenancy or licence type, start date and agreement upload",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-16",
+              "due": "2026-12-17",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10053",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10053",
+              "summary": "12. Grounds for possession",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-18",
+              "due": "2027-01-05",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10054",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10054",
+              "summary": "13. Reason for each ground and check your answers for tenancy and grounds",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-06",
+              "due": "2027-01-07",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10055",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10055",
+              "summary": "14. Notice served, notice type, date and method",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2026-12-10",
+              "due": "2026-12-10",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10224",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10224",
+              "summary": "14. Occupation contract or licence for a property in Wales",
+              "type": "Story",
+              "status": "In Review",
+              "category": "indeterminate",
+              "start": "2026-12-11",
+              "due": "2026-12-11",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10056",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10056",
+              "summary": "15. Upload the notice and check your answers for notice",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2026-12-14",
+              "due": "2026-12-14",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10294",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10294",
+              "summary": "15. Mandatory documents for a property in Wales",
+              "type": "Story",
+              "status": "In Review",
+              "category": "indeterminate",
+              "start": "2026-12-15",
+              "due": "2026-12-15",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10057",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10057",
+              "summary": "16. Rent amount, how often it is paid and the rent due day",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-16",
+              "due": "2026-12-16",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10225",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10225",
+              "summary": "16. Grounds for possession on an excluded tenancy",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-05",
+              "due": "2027-01-06",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10295",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10295",
+              "summary": "16. Grounds for possession for a property in Wales",
+              "type": "Story",
+              "status": "In Review",
+              "category": "indeterminate",
+              "start": "2026-12-17",
+              "due": "2026-12-17",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10058",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10058",
+              "summary": "17. Rent arrears on the notice date and today, and how they are proved",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-18",
+              "due": "2026-12-18",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10059",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10059",
+              "summary": "18. Ledger rent history: add, check and remove transactions",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-11-30",
+              "due": "2026-11-30",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10060",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10060",
+              "summary": "19. Table rent history: statement period, rent periods and payments",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-21",
+              "due": "2026-12-22",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10061",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10061",
+              "summary": "20. Money judgment, steps to recover the arrears and check your answers",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-23",
+              "due": "2026-12-23",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10062",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10062",
+              "summary": "21. Defendant and claimant circumstances",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-04",
+              "due": "2027-01-04",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10063",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10063",
+              "summary": "22. Sub-tenants and mortgage lenders, and check your answers for circumstances",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-05",
+              "due": "2027-01-05",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10064",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10064",
+              "summary": "23. Upload files and other information",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-05",
+              "due": "2027-01-05",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10065",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10065",
+              "summary": "24. Hand-offs to Your Support and the PCQ equality questions",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-06",
+              "due": "2027-01-07",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10066",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10066",
+              "summary": "25. Check your answers, statement of truth and submit",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-08",
+              "due": "2027-01-08",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10067",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10067",
+              "summary": "26. Pay the claim fee and the claim submitted page",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-11",
+              "due": "2027-01-12",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10068",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10068",
+              "summary": "27. The claimant can still see and return to their claim after submission",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-13",
+              "due": "2027-01-15",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10069",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10069",
+              "summary": "28. A claimant who needs a general application can make one within 24 hours",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-18",
+              "due": "2027-01-18",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10070",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10070",
+              "summary": "29. Help with Fees for the claim fee",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-19",
+              "due": "2027-01-20",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10071",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10071",
+              "summary": "30. Change an answer from a check your answers page",
+              "type": "Story",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-29",
+              "due": "2027-01-29",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10205",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10205",
+              "summary": "30. Claim pack posted to each defendant, and no posted pack for the claimant",
+              "type": "Story",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-21",
+              "due": "2027-01-21",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10072",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10072",
+              "summary": "31. Pages opened out of order or from an old link",
+              "type": "Task",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-22",
+              "due": "2027-01-22",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10073",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10073",
+              "summary": "Update the claim form template for a self-represented private landlord",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-25",
+              "due": "2027-01-25",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10074",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10074",
+              "summary": "Add the rent history to the claim pack",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-25",
+              "due": "2027-01-25",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10075",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10075",
+              "summary": "Citizen \"claim issued\" email that links to the citizen service",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-26",
+              "due": "2027-01-26",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10076",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10076",
+              "summary": "Citizen \"claim saved for later\" email",
+              "type": "Task",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-27",
+              "due": "2027-01-27",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10077",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10077",
+              "summary": "\"Claim submitted / payment received\" and \"payment failed\" emails",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-27",
+              "due": "2027-01-27",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10206",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10206",
+              "summary": "Add the HLPAS legal advice leaflet to the defendant's claim pack",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-28",
+              "due": "2027-01-28",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10220",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10220",
+              "summary": "Close a private landlord claim whose fee is still unpaid after 90 days",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-29",
+              "due": "2027-01-29",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10256",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10256",
+              "summary": "Load a postcode-to-court mapping for all of England and Wales",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-29",
+              "due": "2027-01-29",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10518",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10518",
+              "summary": "Warn before switching from a created rent statement to an upload or informal arrangement clears it",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2026-11-30",
+              "due": "2027-01-08",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10539",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10539",
+              "summary": "Consolidate the private landlord and legal rep claim data models in pcs-api",
+              "type": "Task",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-09",
+              "due": "2027-02-17",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10550",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10550",
+              "summary": "Wales private landlord journey: confirm the content marked CONTENT TBC",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-18",
+              "due": "2027-03-31",
+              "forecast": true
+            }
+          ]
+        },
+        {
+          "key": "HDPI-10260",
+          "url": "https://hmcts.atlassian.net/browse/HDPI-10260",
+          "summary": "Private Landlord - Respond to a possession claim online",
+          "status": "New",
+          "category": "new",
+          "start": "2027-01-01",
+          "due": "2027-02-28",
+          "derived": 0,
+          "total": 14,
+          "counts": {
+            "done": 0,
+            "indeterminate": 0,
+            "new": 14
+          },
+          "clashes": [],
+          "items": [
+            {
+              "key": "HDPI-10473",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10473",
+              "summary": "1. Task list, start page and free legal advice",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-04",
+              "due": "2027-01-04",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10474",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10474",
+              "summary": "2. Legal representative question and asking the representative to respond",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-05",
+              "due": "2027-01-07",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10475",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10475",
+              "summary": "3. Your details and contact preferences",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-08",
+              "due": "2027-01-08",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10476",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10476",
+              "summary": "4. The claimant's claim, and the tenancy, occupation contract or licence type and start date",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-11",
+              "due": "2027-01-15",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10477",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10477",
+              "summary": "5. Exempt landlord and written terms for a property in Wales",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-18",
+              "due": "2027-01-19",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10478",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10478",
+              "summary": "6. Notice and the rent arrears amount",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-20",
+              "due": "2027-01-25",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10479",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10479",
+              "summary": "7. Disputing other parts of the claim, with a written or uploaded defence",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-26",
+              "due": "2027-02-04",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10480",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10480",
+              "summary": "8. Counterclaim and check your answers for the claimant's claim",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-05",
+              "due": "2027-02-05",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10481",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10481",
+              "summary": "9. Payments and agreements since the claim, and an offer to pay in instalments",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-08",
+              "due": "2027-02-10",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10482",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10482",
+              "summary": "10. Household and circumstances: dependants, other adults, somewhere else to live, circumstances and exceptional hardship",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-11",
+              "due": "2027-02-15",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10483",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10483",
+              "summary": "11. Income and expenses, priority debts and anything else to tell the court",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-16",
+              "due": "2027-02-16",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10484",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10484",
+              "summary": "12. Breathing space",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-17",
+              "due": "2027-02-22",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10485",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10485",
+              "summary": "13. Upload files, your support and the equality questions",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-23",
+              "due": "2027-02-23",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10486",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10486",
+              "summary": "14. Language used, check your answers, statement of truth, submit and confirmation",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-24",
+              "due": "2027-02-26",
+              "forecast": false
+            }
+          ]
+        },
+        {
+          "key": "HDPI-10221",
+          "url": "https://hmcts.atlassian.net/browse/HDPI-10221",
+          "summary": "Private Landlord - Enforce a possession order online",
+          "status": "New",
+          "category": "new",
+          "start": "2027-02-01",
+          "due": "2027-03-31",
+          "derived": 0,
+          "total": 25,
+          "counts": {
+            "done": 0,
+            "indeterminate": 0,
+            "new": 25
+          },
+          "clashes": [],
+          "items": [
+            {
+              "key": "HDPI-10261",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10261",
+              "summary": "1. Find the case and start enforcing the possession order",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-01",
+              "due": "2027-02-01",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10262",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10262",
+              "summary": "2. Choose to apply for a warrant, a writ or restitution",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-01",
+              "due": "2027-02-02",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10263",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10263",
+              "summary": "3. Say which language I used to complete the application",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-02",
+              "due": "2027-02-03",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10264",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10264",
+              "summary": "4. Confirm the name and address for the eviction",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-03",
+              "due": "2027-02-05",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10266",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10266",
+              "summary": "5. Missed payments under a suspended possession order",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-05",
+              "due": "2027-02-10",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10267",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10267",
+              "summary": "6. Defendants' dates of birth",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-10",
+              "due": "2027-02-11",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10268",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10268",
+              "summary": "7. Risks the defendants pose to the bailiff",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-11",
+              "due": "2027-02-12",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10269",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10269",
+              "summary": "8. Vulnerability, access to the property and anything else for the bailiff",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-12",
+              "due": "2027-02-17",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10270",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10270",
+              "summary": "9. Apply for a warrant of possession: the start page and the order of the questions",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-17",
+              "due": "2027-02-18",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10271",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10271",
+              "summary": "10. Check your answers and the statement of truth for a warrant",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-18",
+              "due": "2027-02-22",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10272",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10272",
+              "summary": "11. Pay the warrant fee and the application submitted page",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-22",
+              "due": "2027-02-24",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10273",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10273",
+              "summary": "12. Apply for a writ of possession: the start page and permission to transfer to the High Court",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-24",
+              "due": "2027-02-25",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10274",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10274",
+              "summary": "13. Say whether I have hired a High Court Enforcement Officer",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-25",
+              "due": "2027-02-26",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10275",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10275",
+              "summary": "14. Check your answers and the statement of truth for a writ",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-26",
+              "due": "2027-03-01",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10276",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10276",
+              "summary": "15. Pay the writ fee, the application received page and the decision emails",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-01",
+              "due": "2027-03-02",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10277",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10277",
+              "summary": "16. Told to transfer enforcement first, and choose the transfer application",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-02",
+              "due": "2027-03-03",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10278",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10278",
+              "summary": "17. Transfer enforcement: the start page, the other parties' agreement, my reasons and supporting documents",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-03",
+              "due": "2027-03-08",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10279",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10279",
+              "summary": "18. Check your answers, statement of truth and the transfer application submitted page",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-08",
+              "due": "2027-03-11",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10280",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10280",
+              "summary": "19. Say whether any defendant is in breathing space, and be warned or stopped from applying",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-11",
+              "due": "2027-03-12",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10282",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10282",
+              "summary": "20. Told the eviction date, say whether I can attend, the dates I cannot attend and who the bailiff can contact",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-15",
+              "due": "2027-03-16",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10284",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10284",
+              "summary": "21. Review the risks, describe the defendants who pose a risk, and arrange to secure the property",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-17",
+              "due": "2027-03-19",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10285",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10285",
+              "summary": "22. Check your answers, statement of truth and the eviction date confirmed page",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-19",
+              "due": "2027-03-22",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10286",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10286",
+              "summary": "23. Apply for a warrant of restitution: the start page, how the defendants returned and the evidence",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-22",
+              "due": "2027-03-25",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10287",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10287",
+              "summary": "24. Review the bailiff's questions, check your answers and the warrant of restitution received page",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-25",
+              "due": "2027-03-29",
+              "forecast": false
+            },
+            {
+              "key": "HDPI-10288",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10288",
+              "summary": "25. Apply for a writ of restitution",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-29",
+              "due": "2027-03-31",
+              "forecast": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "clashes": [],
+  "withdrawn": [],
+  "dependencies": [],
+  "bugs": [
+    {
+      "key": "HDPI-10423",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10423",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10424",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10424",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10425",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10425",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10426",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10426",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10427",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10427",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10428",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10428",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10429",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10429",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10452",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10452",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10453",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10453",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10454",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10454",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10455",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10455",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10456",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10456",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10457",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10457",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10458",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10458",
+      "status": "Closed",
+      "category": "done"
+    },
+    {
+      "key": "HDPI-10494",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10494",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10495",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10495",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10496",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10496",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10524",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10524",
+      "status": "New",
+      "category": "new"
+    }
+  ],
+  "totals": {
+    "epics": 3,
+    "epicsDone": 0,
+    "items": 88,
+    "itemsDone": 25,
+    "undated": 0
+  }
+}
