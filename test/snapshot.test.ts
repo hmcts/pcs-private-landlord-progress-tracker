@@ -34,6 +34,7 @@ function backlog(): Issue[] {
       assignee: { displayName: 'A Person' } }),
     issue('HDPI-13', { parent: { key: 'HDPI-1' }, issuetype: { name: 'Test' } }),
     issue('HDPI-14', { parent: { key: 'HDPI-1' }, issuetype: { name: 'Bug' }, customfield_10015: '2026-10-01', duedate: '2027-06-30' }),
+    issue('HDPI-15', { parent: { key: 'HDPI-1' }, status: { name: 'Withdrawn', statusCategory: { key: 'done' } } }),
   ]
 }
 
@@ -52,7 +53,7 @@ describe('toSnapshot', () => {
     assert.ok(!JSON.stringify(s).includes('A Person'))
   })
 
-  test('keeps only public-safe ticket fields, leaving out bugs and Tests', () => {
+  test('keeps only public-safe ticket fields, leaving out bugs, Tests and withdrawn tickets', () => {
     const items = s.lanes[0].rows.find((x) => x.key === 'HDPI-1')!.items!
     assert.deepEqual(items.map((i) => i.key), ['HDPI-12', 'HDPI-11'])
     assert.deepEqual(Object.keys(items[0]).sort(),
@@ -62,7 +63,7 @@ describe('toSnapshot', () => {
     assert.deepEqual(s.lanes[0].rows.find((x) => x.key === 'HDPI-3')!.items, [])
   })
 
-  test('counts stories and tasks, leaving out bugs and Tests', () => {
+  test('counts stories and tasks, leaving out bugs, Tests and withdrawn tickets', () => {
     const r = s.lanes[0].rows.find((x) => x.key === 'HDPI-1')!
     assert.equal(r.total, 2)
     assert.equal(r.counts.done, 1)

@@ -18,8 +18,8 @@
 //       Draws an A3 landscape PDF in the style of the Confluence Roadmap Planner: a poster
 //       page with coloured swimlanes, a month/week header, a today marker, and one row per
 //       epic with its status, child-item progress and a bar from Start date to Due date;
-//       then as many pages as it takes listing each epic's stories and tasks (bugs and
-//       Tests left out) on the same timeline.
+//       then as many pages as it takes listing each epic's stories and tasks (bugs, Tests
+//       and withdrawn tickets left out) on the same timeline.
 //
 // Swimlane rule: an epic goes in the first lane whose `label` it carries and, when the
 // lane sets `component`, whose component name starts with that prefix. So each epic
@@ -174,8 +174,9 @@ export function laneOf(issue: Issue, lanes: Lane[]): number | null {
 
 const isEpic = (i: Issue) => i.issuetype.name === 'Epic'
 
-/** The child items the roadmap shows: stories and tasks, not bugs or tests. */
-export const isRoadmapItem = (i: Issue) => i.issuetype.name === 'Story' || i.issuetype.name === 'Task'
+/** The child items the roadmap shows: stories and tasks that haven't been withdrawn. */
+export const isRoadmapItem = (i: Issue) =>
+  (i.issuetype.name === 'Story' || i.issuetype.name === 'Task') && i.status.name !== 'Withdrawn'
 
 /** Strips the "(Product Cat Ref: …)" suffixes HDPI puts in epic summaries. */
 export const clean = (t: string): string => {

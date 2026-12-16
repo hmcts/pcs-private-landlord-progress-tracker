@@ -75,7 +75,7 @@ interface TwgLink { type: { name: string; inward?: string; outward?: string }; o
 const projectOf = (key: string) => key.split('-')[0]
 
 /**
- * One epic's stories and tasks in ticketOrder. Tickets with both a Jira start and
+ * One epic's stories and tasks that haven't been withdrawn, in ticketOrder. Tickets with both a Jira start and
  * due date keep them. The rest are laid end to end across start..end, each getting the same whole
  * number of days, and the last one runs to `end`.
  */
