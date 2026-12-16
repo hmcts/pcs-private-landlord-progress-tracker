@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T11:45:16.361Z",
+  "generatedAt": "2026-12-16T11:54:40.845Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -22,9 +22,9 @@
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 55,
+          "total": 53,
           "counts": {
-            "done": 37,
+            "done": 35,
             "indeterminate": 14,
             "new": 4
           },
@@ -493,17 +493,6 @@
               "forecast": false
             },
             {
-              "key": "HDPI-10077",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10077",
-              "summary": "\"Claim submitted / payment received\" and \"payment failed\" emails",
-              "type": "Task",
-              "status": "Withdrawn",
-              "category": "done",
-              "start": "2027-01-27",
-              "due": "2027-01-27",
-              "forecast": false
-            },
-            {
               "key": "HDPI-10206",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10206",
               "summary": "Add the HLPAS legal advice leaflet to the defendant's claim pack",
@@ -544,7 +533,7 @@
               "status": "Closed",
               "category": "done",
               "start": "2026-11-30",
-              "due": "2026-12-12",
+              "due": "2026-12-14",
               "forecast": true
             },
             {
@@ -554,8 +543,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2026-12-13",
-              "due": "2026-12-25",
+              "start": "2026-12-15",
+              "due": "2026-12-29",
               "forecast": true
             },
             {
@@ -565,19 +554,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2026-12-26",
-              "due": "2027-01-07",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10561",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10561",
-              "summary": "[Make a claim – uploads] Accept every file type the document store allows, including images",
-              "type": "Story",
-              "status": "Withdrawn",
-              "category": "done",
-              "start": "2027-01-08",
-              "due": "2027-01-20",
+              "start": "2026-12-30",
+              "due": "2027-01-13",
               "forecast": true
             },
             {
@@ -587,8 +565,8 @@
               "type": "Story",
               "status": "Closed",
               "category": "done",
-              "start": "2027-01-21",
-              "due": "2027-02-02",
+              "start": "2027-01-14",
+              "due": "2027-01-28",
               "forecast": true
             },
             {
@@ -598,8 +576,8 @@
               "type": "Story",
               "status": "In Review",
               "category": "indeterminate",
-              "start": "2027-02-03",
-              "due": "2027-02-15",
+              "start": "2027-01-29",
+              "due": "2027-02-12",
               "forecast": true
             },
             {
@@ -609,8 +587,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2027-02-16",
-              "due": "2027-02-28",
+              "start": "2027-02-13",
+              "due": "2027-02-27",
               "forecast": true
             },
             {
@@ -620,8 +598,8 @@
               "type": "Story",
               "status": "In Review",
               "category": "indeterminate",
-              "start": "2027-03-01",
-              "due": "2027-03-13",
+              "start": "2027-02-28",
+              "due": "2027-03-14",
               "forecast": true
             },
             {
@@ -631,7 +609,7 @@
               "type": "Task",
               "status": "New",
               "category": "new",
-              "start": "2027-03-14",
+              "start": "2027-03-15",
               "due": "2027-03-31",
               "forecast": true
             }
@@ -1241,8 +1219,8 @@
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 94,
-    "itemsDone": 37,
+    "items": 92,
+    "itemsDone": 35,
     "undated": 0
   }
 }
