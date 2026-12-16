@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T13:58:34.770Z",
+  "generatedAt": "2026-12-16T15:53:11.003Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -22,11 +22,11 @@
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 53,
+          "total": 51,
           "counts": {
             "done": 46,
-            "indeterminate": 3,
-            "new": 4
+            "indeterminate": 4,
+            "new": 1
           },
           "clashes": [],
           "items": [
@@ -493,28 +493,6 @@
               "forecast": false
             },
             {
-              "key": "HDPI-10206",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10206",
-              "summary": "Add the HLPAS legal advice leaflet to the defendant's claim pack",
-              "type": "Task",
-              "status": "New",
-              "category": "new",
-              "start": "2027-01-28",
-              "due": "2027-01-28",
-              "forecast": false
-            },
-            {
-              "key": "HDPI-10220",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10220",
-              "summary": "Close a private landlord claim whose fee is still unpaid after 90 days",
-              "type": "Task",
-              "status": "New",
-              "category": "new",
-              "start": "2027-01-29",
-              "due": "2027-01-29",
-              "forecast": false
-            },
-            {
               "key": "HDPI-10256",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10256",
               "summary": "Load a postcode-to-court mapping for all of England and Wales",
@@ -607,8 +585,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10615",
               "summary": "Move the private landlord emails to Pebble templates in pcs-api",
               "type": "Task",
-              "status": "New",
-              "category": "new",
+              "status": "In Progress",
+              "category": "indeterminate",
               "start": "2027-01-28",
               "due": "2027-01-29",
               "forecast": false
@@ -1206,14 +1184,14 @@
     {
       "key": "HDPI-10555",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10555",
-      "status": "In Progress",
-      "category": "indeterminate"
+      "status": "Closed",
+      "category": "done"
     },
     {
       "key": "HDPI-10556",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10556",
-      "status": "In Progress",
-      "category": "indeterminate"
+      "status": "Closed",
+      "category": "done"
     },
     {
       "key": "HDPI-10621",
@@ -1231,7 +1209,7 @@
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 92,
+    "items": 90,
     "itemsDone": 46,
     "undated": 0
   }
