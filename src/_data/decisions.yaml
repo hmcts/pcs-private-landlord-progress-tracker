@@ -358,7 +358,7 @@
   date: "2026-11-20"
   area: other
   title: What goes in the defendant's claim pack
-  decision: The claim pack posted to each defendant will hold the claim form, every document the claimant uploaded while making the claim, the access code letter, the blank defence and counterclaim form, and the Housing Loss Prevention Advice Service (HLPAS) leaflet. Today it holds only the claim form, the access code letter and the blank forms.
+  decision: The claim pack posted to each defendant will hold the claim form, every document the claimant uploaded while making the claim, the access code letter and the blank defence and counterclaim form. Bulk print adds the Housing Loss Prevention Advice Service (HLPAS) leaflet when it posts the pack. Today it holds only the claim form, the access code letter and the blank forms.
   outcome: fix
 
 - id: DEC-045
