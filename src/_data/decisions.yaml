@@ -573,11 +573,11 @@
   outcome: fix
 
 - id: DEC-076
-  date: "2026-12-08"
+  date: "2026-12-14"
   area: other
   title: Hearing case type for a private landlord claim
-  decision: "Possession claims are given a hearing case type and subtype only when the claimant is a social or community landlord, so a private landlord claim, from the citizen journey or a legal representative, reaches the hearings service without one. To decide: the case type and subtype a private landlord claim should have."
-  outcome: open-question
+  decision: "A private landlord claim, from the citizen journey or a legal representative, reaches the hearings service without a case type or subtype, because they are given only when the claimant is a social or community landlord. A private landlord claim will get the private landlord case types in Common Reference Data: AAA3-RA-PL when it has a rent arrears ground and AAA3-RNA-PL when it has none, each with one subtype of the same key."
+  outcome: fix
 
 - id: DEC-077
   date: "2026-12-08"
