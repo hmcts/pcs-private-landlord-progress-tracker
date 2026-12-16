@@ -37,7 +37,7 @@ This is a public site.
 
 - From Jira, a snapshot keeps only each epic's key, summary, status, dates and child-item
   counts; each child ticket's key, summary (title), issue type, status, status category and
-  start and due dates (Tests are left out); the key and status of each bug with a lane label, but
+  start and due dates (stories and tasks only); the key and status of each bug with a lane label, but
   not its summary; and the key and status of any linked issue in another project.
   Descriptions, comments, assignees and every other field are never kept.
 - A ticket without both a start and a due date in Jira gets a forecast instead: the undated

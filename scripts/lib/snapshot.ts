@@ -7,13 +7,13 @@
 // projects only the linked key, its status and the link wording. Descriptions, comments, assignees and
 // every other field are never kept.
 
-import { addDays, clean, daysBetween, ticketOrder, type Config, type Issue, type Model } from './roadmap-runner.ts'
+import { addDays, clean, daysBetween, isRoadmapItem, ticketOrder, type Config, type Issue, type Model } from './roadmap-runner.ts'
 
 export interface ItemRow {
   key: string
   url: string
   summary: string
-  type: string // Jira issue type, e.g. Story, Task or Bug
+  type: string // Jira issue type: Story or Task
   status: string
   category: string // new | indeterminate | done
   start: string
@@ -75,12 +75,12 @@ interface TwgLink { type: { name: string; inward?: string; outward?: string }; o
 const projectOf = (key: string) => key.split('-')[0]
 
 /**
- * One epic's child tickets in ticketOrder, leaving out Tests. Tickets with both a Jira start and
+ * One epic's stories and tasks in ticketOrder. Tickets with both a Jira start and
  * due date keep them. The rest are laid end to end across start..end, each getting the same whole
  * number of days, and the last one runs to `end`.
  */
 export function itemRows(children: Issue[], start: string, end: string, browse: (key: string) => string): ItemRow[] {
-  const work = children.filter((c) => c.issuetype.name !== 'Test')
+  const work = children.filter(isRoadmapItem)
     .map((c) => ({ issue: c, key: c.key, summary: clean(c.summary) }))
     .sort(ticketOrder)
   const undated = work.filter((w) => !(w.issue.customfield_10015 && w.issue.duedate))

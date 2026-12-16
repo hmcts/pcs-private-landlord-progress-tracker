@@ -18,8 +18,8 @@
 //       Draws an A3 landscape PDF in the style of the Confluence Roadmap Planner: a poster
 //       page with coloured swimlanes, a month/week header, a today marker, and one row per
 //       epic with its status, child-item progress and a bar from Start date to Due date;
-//       then as many pages as it takes listing each epic's stories and tasks (Tests left
-//       out) on the same timeline.
+//       then as many pages as it takes listing each epic's stories and tasks (bugs and
+//       Tests left out) on the same timeline.
 //
 // Swimlane rule: an epic goes in the first lane whose `label` it carries and, when the
 // lane sets `component`, whose component name starts with that prefix. So each epic
@@ -89,7 +89,7 @@ export interface EpicDates {
 
 export interface Row {
   key: string
-  total: number // child items, Tests excluded
+  total: number // stories and tasks
   counts: { done: number; indeterminate: number; new: number }
 }
 
@@ -174,6 +174,9 @@ export function laneOf(issue: Issue, lanes: Lane[]): number | null {
 
 const isEpic = (i: Issue) => i.issuetype.name === 'Epic'
 
+/** The child items the roadmap shows: stories and tasks, not bugs or tests. */
+export const isRoadmapItem = (i: Issue) => i.issuetype.name === 'Story' || i.issuetype.name === 'Task'
+
 /** Strips the "(Product Cat Ref: …)" suffixes HDPI puts in epic summaries. */
 export const clean = (t: string): string => {
   const parts = t.split(/\(Product Cat Ref[^)]*\)?/)
@@ -212,7 +215,7 @@ export function buildModel(cfg: Config, all: Issue[], today: string): Model {
     let due = e.duedate ?? null
     let derived = 0
     if (!(start && due)) {
-      const dated = (children.get(e.key) ?? []).filter((c) => c.customfield_10015 && c.duedate)
+      const dated = (children.get(e.key) ?? []).filter((c) => isRoadmapItem(c) && c.customfield_10015 && c.duedate)
       if (dated.length) {
         start = dated.map((c) => c.customfield_10015!.slice(0, 10)).sort(byCodeUnit)[0]
         due = dated.map((c) => c.duedate!.slice(0, 10)).sort(byCodeUnit).at(-1)!
@@ -226,7 +229,7 @@ export function buildModel(cfg: Config, all: Issue[], today: string): Model {
 
   const lanes = cfg.lanes.map((L, n) => {
     const rows: Row[] = epics.filter((e) => laneOf(e, cfg.lanes) === n).map((e) => {
-      const work = (children.get(e.key) ?? []).filter((c) => c.issuetype.name !== 'Test')
+      const work = (children.get(e.key) ?? []).filter(isRoadmapItem)
       const counts = { done: 0, indeterminate: 0, new: 0 }
       for (const c of work) {
         const k = c.status.statusCategory.key as keyof typeof counts
@@ -696,7 +699,7 @@ export function renderPdf(m: Model, out: string, opts: RenderOptions = {}): Prom
   const kids = new Map<string, Issue[]>()
   for (const i of m.issues.values()) {
     const p = i.parent?.key
-    if (p && i.issuetype.name !== 'Test') kids.set(p, [...(kids.get(p) ?? []), i])
+    if (p && isRoadmapItem(i)) kids.set(p, [...(kids.get(p) ?? []), i])
   }
   type Entry = { lane: number } & ({ kind: 'epic'; row: Row; continued?: boolean } | { kind: 'item'; issue: Issue } | { kind: 'none' })
   const entries: Entry[] = []
@@ -727,7 +730,7 @@ export function renderPdf(m: Model, out: string, opts: RenderOptions = {}): Prom
   }
 
   const typeIcon = (type: string, x: number, y: number, s = 8) => {
-    const colour = type === 'Story' ? '#63ba3c' : type === 'Task' ? '#4bade8' : type === 'Bug' ? '#e5493a' : '#8993a4'
+    const colour = type === 'Story' ? '#63ba3c' : '#4bade8'
     rrect(x, y, s, s, 1.6, { fill: colour })
     if (type === 'Story') {
       poly([[x + s * 0.3, y + s * 0.8], [x + s * 0.7, y + s * 0.8], [x + s * 0.7, y + s * 0.18],
@@ -735,8 +738,7 @@ export function renderPdf(m: Model, out: string, opts: RenderOptions = {}): Prom
     } else if (type === 'Task') {
       doc.moveTo(x + s * 0.24, Y(y + s * 0.5)).lineTo(x + s * 0.43, Y(y + s * 0.3)).lineTo(x + s * 0.76, Y(y + s * 0.72))
       paint({ stroke: '#ffffff', lw: 1.2 })
-    } else if (type === 'Bug') circle(x + s / 2, y + s / 2, s * 0.24, { fill: '#ffffff' })
-    else rect(x + s * 0.32, y + s * 0.32, s * 0.36, s * 0.36, { fill: '#ffffff' })
+    }
   }
   /** A bar from start to due on the timeline, or a note when it can't be drawn there. */
   const span = (start: string | null, due: string | null, ymid: number, bh: number, fill: string, stroke: string,
@@ -772,12 +774,11 @@ export function renderPdf(m: Model, out: string, opts: RenderOptions = {}): Prom
   pages.forEach((page, p) => {
     doc.addPage({ size: [W, H], margin: 0 })
     text(`${m.title}: stories and tasks`, M, top - 20, BOLD, 22, INK)
-    text(`${itemCount} child items in ${m.epics.length} ${m.project} epics, tests excluded  ·  ` +
+    text(`${itemCount} stories and tasks in ${m.epics.length} ${m.project} epics  ·  ` +
       `snapshot ${todayLong}  ·  page ${p + 2} of ${pages.length + 1}`, M, top - 36, REG, 10, SUB)
     let kx = W - M
     const key: [string, (x: number) => void][] = [
       ['Story', (x) => typeIcon('Story', x, ly - 1.5)], ['Task', (x) => typeIcon('Task', x, ly - 1.5)],
-      ['Bug', (x) => typeIcon('Bug', x, ly - 1.5)], ['Other type', (x) => typeIcon('', x, ly - 1.5)],
       ['Done', (x) => rrect(x - 6, ly - 1, 14, 8, 2, { fill: tint(CAT.done, 0.6), stroke: CAT.done })],
       ['In progress', (x) => rrect(x - 6, ly - 1, 14, 8, 2, { fill: tint(CAT.indeterminate, 0.6), stroke: CAT.indeterminate })],
       ['Not started', (x) => rrect(x - 6, ly - 1, 14, 8, 2, { fill: tint(CAT.new, 0.6), stroke: CAT.new })],
