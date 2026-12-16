@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T11:59:01.603Z",
+  "generatedAt": "2026-12-16T13:33:49.761Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -24,8 +24,8 @@
           "derived": 0,
           "total": 53,
           "counts": {
-            "done": 35,
-            "indeterminate": 14,
+            "done": 46,
+            "indeterminate": 3,
             "new": 4
           },
           "clashes": [],
@@ -354,8 +354,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10065",
               "summary": "24. Hand-offs to Your Support and the PCQ equality questions",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-06",
               "due": "2027-01-07",
               "forecast": false
@@ -365,8 +365,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10066",
               "summary": "25. Check your answers, statement of truth and submit",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-08",
               "due": "2027-01-08",
               "forecast": false
@@ -376,8 +376,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10067",
               "summary": "26. Pay the claim fee and the claim submitted page",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-11",
               "due": "2027-01-12",
               "forecast": false
@@ -387,8 +387,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10068",
               "summary": "27. The claimant can still see and return to their claim after submission",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-13",
               "due": "2027-01-15",
               "forecast": false
@@ -398,8 +398,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10069",
               "summary": "28. A claimant who needs a general application can make one within 24 hours",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-18",
               "due": "2027-01-18",
               "forecast": false
@@ -409,8 +409,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10070",
               "summary": "29. Help with Fees for the claim fee",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-19",
               "due": "2027-01-20",
               "forecast": false
@@ -464,8 +464,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10074",
               "summary": "Add the rent history to the claim pack",
               "type": "Task",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-25",
               "due": "2027-01-25",
               "forecast": false
@@ -475,8 +475,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10075",
               "summary": "Citizen \"claim issued\" email that links to the citizen service",
               "type": "Task",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-26",
               "due": "2027-01-26",
               "forecast": false
@@ -541,8 +541,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10539",
               "summary": "Consolidate the private landlord and legal rep claim data models in pcs-api",
               "type": "Task",
-              "status": "In Progress",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2026-12-15",
               "due": "2026-12-29",
               "forecast": true
@@ -574,8 +574,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10597",
               "summary": "Your Support: add a Cancel link, and warn before 'I do not need any support' clears earlier requests",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-01-29",
               "due": "2027-02-12",
               "forecast": true
@@ -596,8 +596,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10601",
               "summary": "Rent statement: clear the start date when a created statement is deleted",
               "type": "Story",
-              "status": "In Review",
-              "category": "indeterminate",
+              "status": "Closed",
+              "category": "done",
               "start": "2027-02-28",
               "due": "2027-03-14",
               "forecast": true
@@ -1200,8 +1200,8 @@
     {
       "key": "HDPI-10554",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10554",
-      "status": "In Progress",
-      "category": "indeterminate"
+      "status": "Closed",
+      "category": "done"
     },
     {
       "key": "HDPI-10555",
@@ -1214,13 +1214,25 @@
       "url": "https://hmcts.atlassian.net/browse/HDPI-10556",
       "status": "In Progress",
       "category": "indeterminate"
+    },
+    {
+      "key": "HDPI-10621",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10621",
+      "status": "New",
+      "category": "new"
+    },
+    {
+      "key": "HDPI-10623",
+      "url": "https://hmcts.atlassian.net/browse/HDPI-10623",
+      "status": "New",
+      "category": "new"
     }
   ],
   "totals": {
     "epics": 3,
     "epicsDone": 0,
     "items": 92,
-    "itemsDone": 35,
+    "itemsDone": 46,
     "undated": 0
   }
 }
