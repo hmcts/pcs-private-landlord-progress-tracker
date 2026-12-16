@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T09:45:12.791Z",
+  "generatedAt": "2026-12-16T10:53:02.172Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -22,11 +22,11 @@
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 67,
+          "total": 76,
           "counts": {
-            "done": 46,
-            "indeterminate": 10,
-            "new": 11
+            "done": 53,
+            "indeterminate": 19,
+            "new": 4
           },
           "clashes": [],
           "items": [
@@ -354,7 +354,7 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10065",
               "summary": "24. Hand-offs to Your Support and the PCQ equality questions",
               "type": "Story",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2027-01-06",
               "due": "2027-01-07",
@@ -453,8 +453,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10073",
               "summary": "Update the claim form template for a self-represented private landlord",
               "type": "Task",
-              "status": "New",
-              "category": "new",
+              "status": "In Progress",
+              "category": "indeterminate",
               "start": "2027-01-25",
               "due": "2027-01-25",
               "forecast": false
@@ -464,7 +464,7 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10074",
               "summary": "Add the rent history to the claim pack",
               "type": "Task",
-              "status": "In Progress",
+              "status": "In Review",
               "category": "indeterminate",
               "start": "2027-01-25",
               "due": "2027-01-25",
@@ -497,8 +497,8 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10077",
               "summary": "\"Claim submitted / payment received\" and \"payment failed\" emails",
               "type": "Task",
-              "status": "New",
-              "category": "new",
+              "status": "Withdrawn",
+              "category": "done",
               "start": "2027-01-27",
               "due": "2027-01-27",
               "forecast": false
@@ -537,14 +537,69 @@
               "forecast": false
             },
             {
+              "key": "HDPI-10423",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10423",
+              "summary": "[Make a claim – claimant name] A “<” in a company or person’s name silently cuts off the rest of the name",
+              "type": "Bug",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-11-30",
+              "due": "2026-12-03",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10424",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10424",
+              "summary": "[Make a claim – claimant name] A save from a second tab is silently discarded after the claimant type is changed",
+              "type": "Bug",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-04",
+              "due": "2026-12-07",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10425",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10425",
+              "summary": "[Make a claim – claimant name] Trailing spaces count towards the 60-character limit on the company name and last name",
+              "type": "Bug",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-08",
+              "due": "2026-12-11",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10426",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10426",
+              "summary": "[Make a claim – claimant name] A name made only of invisible (zero-width) characters is accepted",
+              "type": "Bug",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-12",
+              "due": "2026-12-15",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10427",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10427",
+              "summary": "[Make a claim – about you] Saving a page after signing out in another tab shows “You do not have access to this page” with no way to sign in, and the answer is lost",
+              "type": "Bug",
+              "status": "Closed",
+              "category": "done",
+              "start": "2026-12-16",
+              "due": "2026-12-19",
+              "forecast": true
+            },
+            {
               "key": "HDPI-10428",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10428",
               "summary": "[Make a claim – about you] A refused save from a stale check your answers page sends the user to the final submit page, which asks them to “submit your claim again”",
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2026-11-30",
-              "due": "2026-12-04",
+              "start": "2026-12-20",
+              "due": "2026-12-23",
               "forecast": true
             },
             {
@@ -554,8 +609,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2026-12-05",
-              "due": "2026-12-09",
+              "start": "2026-12-24",
+              "due": "2026-12-27",
               "forecast": true
             },
             {
@@ -565,8 +620,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2026-12-10",
-              "due": "2026-12-14",
+              "start": "2026-12-28",
+              "due": "2026-12-31",
               "forecast": true
             },
             {
@@ -576,8 +631,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2026-12-15",
-              "due": "2026-12-19",
+              "start": "2027-01-01",
+              "due": "2027-01-04",
               "forecast": true
             },
             {
@@ -587,8 +642,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2026-12-20",
-              "due": "2026-12-24",
+              "start": "2027-01-05",
+              "due": "2027-01-08",
               "forecast": true
             },
             {
@@ -598,8 +653,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2026-12-25",
-              "due": "2026-12-29",
+              "start": "2027-01-09",
+              "due": "2027-01-12",
               "forecast": true
             },
             {
@@ -609,8 +664,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2026-12-30",
-              "due": "2027-01-03",
+              "start": "2027-01-13",
+              "due": "2027-01-16",
               "forecast": true
             },
             {
@@ -620,8 +675,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2027-01-04",
-              "due": "2027-01-08",
+              "start": "2027-01-17",
+              "due": "2027-01-20",
               "forecast": true
             },
             {
@@ -631,8 +686,41 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2027-01-09",
-              "due": "2027-01-13",
+              "start": "2027-01-21",
+              "due": "2027-01-24",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10494",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10494",
+              "summary": "[Make a claim – reasons] A 500-character reason containing a line break is refused as too long while the counter shows 0 characters remaining",
+              "type": "Bug",
+              "status": "Closed",
+              "category": "done",
+              "start": "2027-01-25",
+              "due": "2027-01-28",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10495",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10495",
+              "summary": "[Make a claim – upload notice] The upload page confirms \"has been uploaded\" for a file it never saves when the claim says no copy can be uploaded",
+              "type": "Bug",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-01-29",
+              "due": "2027-02-01",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10496",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10496",
+              "summary": "[Make a claim – notice] Wales: leaving the reason for not serving notice empty shows the England error, which doesn't match the Wales question",
+              "type": "Bug",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-02-02",
+              "due": "2027-02-05",
               "forecast": true
             },
             {
@@ -642,8 +730,8 @@
               "type": "Story",
               "status": "Closed",
               "category": "done",
-              "start": "2027-01-14",
-              "due": "2027-01-18",
+              "start": "2027-02-06",
+              "due": "2027-02-09",
               "forecast": true
             },
             {
@@ -653,8 +741,8 @@
               "type": "Bug",
               "status": "Closed",
               "category": "done",
-              "start": "2027-01-19",
-              "due": "2027-01-23",
+              "start": "2027-02-10",
+              "due": "2027-02-13",
               "forecast": true
             },
             {
@@ -664,8 +752,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2027-01-24",
-              "due": "2027-01-28",
+              "start": "2027-02-14",
+              "due": "2027-02-17",
               "forecast": true
             },
             {
@@ -675,8 +763,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2027-01-29",
-              "due": "2027-02-02",
+              "start": "2027-02-18",
+              "due": "2027-02-21",
               "forecast": true
             },
             {
@@ -684,10 +772,10 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10554",
               "summary": "[Make a claim – claim fee] Pay and claim submitted pages open for users who didn't make the claim",
               "type": "Bug",
-              "status": "New",
-              "category": "new",
-              "start": "2027-02-03",
-              "due": "2027-02-07",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-02-22",
+              "due": "2027-02-25",
               "forecast": true
             },
             {
@@ -695,10 +783,10 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10555",
               "summary": "[Claims list] Claims against you table shows case references without hyphens again",
               "type": "Bug",
-              "status": "New",
-              "category": "new",
-              "start": "2027-02-08",
-              "due": "2027-02-12",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-02-26",
+              "due": "2027-03-01",
               "forecast": true
             },
             {
@@ -706,10 +794,10 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10556",
               "summary": "[Claims list] One case that can't be read hides every claim you've made",
               "type": "Bug",
-              "status": "New",
-              "category": "new",
-              "start": "2027-02-13",
-              "due": "2027-02-17",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-03-02",
+              "due": "2027-03-05",
               "forecast": true
             },
             {
@@ -719,8 +807,8 @@
               "type": "Story",
               "status": "Withdrawn",
               "category": "done",
-              "start": "2027-02-18",
-              "due": "2027-02-22",
+              "start": "2027-03-06",
+              "due": "2027-03-09",
               "forecast": true
             },
             {
@@ -730,8 +818,8 @@
               "type": "Story",
               "status": "Closed",
               "category": "done",
-              "start": "2027-02-23",
-              "due": "2027-02-27",
+              "start": "2027-03-10",
+              "due": "2027-03-13",
               "forecast": true
             },
             {
@@ -739,10 +827,10 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10597",
               "summary": "Your Support: add a Cancel link, and warn before 'I do not need any support' clears earlier requests",
               "type": "Story",
-              "status": "New",
-              "category": "new",
-              "start": "2027-02-28",
-              "due": "2027-03-04",
+              "status": "In Review",
+              "category": "indeterminate",
+              "start": "2027-03-14",
+              "due": "2027-03-17",
               "forecast": true
             },
             {
@@ -750,10 +838,10 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10599",
               "summary": "Update the defendant wording on the claimant's application pages",
               "type": "Task",
-              "status": "New",
-              "category": "new",
-              "start": "2027-03-05",
-              "due": "2027-03-09",
+              "status": "In Progress",
+              "category": "indeterminate",
+              "start": "2027-03-18",
+              "due": "2027-03-21",
               "forecast": true
             },
             {
@@ -761,9 +849,20 @@
               "url": "https://hmcts.atlassian.net/browse/HDPI-10601",
               "summary": "Rent statement: clear the start date when a created statement is deleted",
               "type": "Story",
+              "status": "In Review",
+              "category": "indeterminate",
+              "start": "2027-03-22",
+              "due": "2027-03-25",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-10615",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10615",
+              "summary": "Move the private landlord emails to Pebble templates in pcs-api",
+              "type": "Task",
               "status": "New",
               "category": "new",
-              "start": "2027-03-10",
+              "start": "2027-03-26",
               "due": "2027-03-31",
               "forecast": true
             }
@@ -1330,20 +1429,20 @@
     {
       "key": "HDPI-10494",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10494",
-      "status": "New",
-      "category": "new"
+      "status": "Closed",
+      "category": "done"
     },
     {
       "key": "HDPI-10495",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10495",
-      "status": "New",
-      "category": "new"
+      "status": "In Progress",
+      "category": "indeterminate"
     },
     {
       "key": "HDPI-10496",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10496",
-      "status": "New",
-      "category": "new"
+      "status": "In Progress",
+      "category": "indeterminate"
     },
     {
       "key": "HDPI-10524",
@@ -1354,27 +1453,27 @@
     {
       "key": "HDPI-10554",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10554",
-      "status": "New",
-      "category": "new"
+      "status": "In Progress",
+      "category": "indeterminate"
     },
     {
       "key": "HDPI-10555",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10555",
-      "status": "New",
-      "category": "new"
+      "status": "In Progress",
+      "category": "indeterminate"
     },
     {
       "key": "HDPI-10556",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10556",
-      "status": "New",
-      "category": "new"
+      "status": "In Progress",
+      "category": "indeterminate"
     }
   ],
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 106,
-    "itemsDone": 46,
+    "items": 115,
+    "itemsDone": 53,
     "undated": 0
   }
 }
