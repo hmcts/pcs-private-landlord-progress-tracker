@@ -29,7 +29,14 @@ description: Product and design decisions about how the private landlord claim j
 {% set open = decisions | where("outcome", "open-question") %}
 <h2 class="govuk-heading-l">Open decisions</h2>
 {% if open | length %}
-{{ decisionTable(open) }}
+{% set makeAClaim = open | whereNot("area", "respond-to-claim") %}
+{% set respondToAClaim = open | where("area", "respond-to-claim") %}
+{% for e in [["Make a possession claim", makeAClaim], ["Respond to a possession claim", respondToAClaim]] %}
+{% if e[1] | length %}
+<h3 class="govuk-heading-m">{{ e[0] }}</h3>
+{{ decisionTable(e[1]) }}
+{% endif %}
+{% endfor %}
 {% else %}
 <p class="govuk-body">There are no open decisions.</p>
 {% endif %}
