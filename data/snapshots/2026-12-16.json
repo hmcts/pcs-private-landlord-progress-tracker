@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T10:53:02.172Z",
+  "generatedAt": "2026-12-16T11:45:16.361Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -22,10 +22,10 @@
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 76,
+          "total": 55,
           "counts": {
-            "done": 53,
-            "indeterminate": 19,
+            "done": 37,
+            "indeterminate": 14,
             "new": 4
           },
           "clashes": [],
@@ -537,212 +537,14 @@
               "forecast": false
             },
             {
-              "key": "HDPI-10423",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10423",
-              "summary": "[Make a claim – claimant name] A “<” in a company or person’s name silently cuts off the rest of the name",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-11-30",
-              "due": "2026-12-03",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10424",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10424",
-              "summary": "[Make a claim – claimant name] A save from a second tab is silently discarded after the claimant type is changed",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-12-04",
-              "due": "2026-12-07",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10425",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10425",
-              "summary": "[Make a claim – claimant name] Trailing spaces count towards the 60-character limit on the company name and last name",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-12-08",
-              "due": "2026-12-11",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10426",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10426",
-              "summary": "[Make a claim – claimant name] A name made only of invisible (zero-width) characters is accepted",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-12-12",
-              "due": "2026-12-15",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10427",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10427",
-              "summary": "[Make a claim – about you] Saving a page after signing out in another tab shows “You do not have access to this page” with no way to sign in, and the answer is lost",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-12-16",
-              "due": "2026-12-19",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10428",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10428",
-              "summary": "[Make a claim – about you] A refused save from a stale check your answers page sends the user to the final submit page, which asks them to “submit your claim again”",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-12-20",
-              "due": "2026-12-23",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10429",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10429",
-              "summary": "[Make a claim – claimant name] The section is marked Done with a name that breaks validation, after Save for later and then check your answers",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-12-24",
-              "due": "2026-12-27",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10452",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10452",
-              "summary": "[Make a claim – rent statement] Remove or Change from a page left open acts on a different payment",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2026-12-28",
-              "due": "2026-12-31",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10453",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10453",
-              "summary": "[Make a claim – rent statement] Changing the rent frequency to Other deletes the created statement and its payments",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-01-01",
-              "due": "2027-01-04",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10454",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10454",
-              "summary": "[Make a claim – rent statement] Save for later stores payment, due and start dates the pages refuse, and the section can reach Done",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-01-05",
-              "due": "2027-01-08",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10455",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10455",
-              "summary": "[Make a claim – rent statement] A start date refused as a stale save is still shown as the statement's start",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-01-09",
-              "due": "2027-01-12",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10456",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10456",
-              "summary": "[Make a claim – rent statement] A period's payments are numbered in the order added, not by date",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-01-13",
-              "due": "2027-01-16",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10457",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10457",
-              "summary": "[Make a claim – rent statement] Re-saving the start date unchanged resets changed amounts and due dates",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-01-17",
-              "due": "2027-01-20",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10458",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10458",
-              "summary": "[Make a claim – rent statement] A start date giving no rent periods keeps the old statement but labels it from that date",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-01-21",
-              "due": "2027-01-24",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10494",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10494",
-              "summary": "[Make a claim – reasons] A 500-character reason containing a line break is refused as too long while the counter shows 0 characters remaining",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-01-25",
-              "due": "2027-01-28",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10495",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10495",
-              "summary": "[Make a claim – upload notice] The upload page confirms \"has been uploaded\" for a file it never saves when the claim says no copy can be uploaded",
-              "type": "Bug",
-              "status": "In Progress",
-              "category": "indeterminate",
-              "start": "2027-01-29",
-              "due": "2027-02-01",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10496",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10496",
-              "summary": "[Make a claim – notice] Wales: leaving the reason for not serving notice empty shows the England error, which doesn't match the Wales question",
-              "type": "Bug",
-              "status": "In Progress",
-              "category": "indeterminate",
-              "start": "2027-02-02",
-              "due": "2027-02-05",
-              "forecast": true
-            },
-            {
               "key": "HDPI-10518",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10518",
               "summary": "Warn before switching from a created rent statement to an upload or informal arrangement clears it",
               "type": "Story",
               "status": "Closed",
               "category": "done",
-              "start": "2027-02-06",
-              "due": "2027-02-09",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10524",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10524",
-              "summary": "[Make a claim – rent statement] Changing how often rent is paid from the summary skips the due day question and lays the statement out on the wrong day",
-              "type": "Bug",
-              "status": "Closed",
-              "category": "done",
-              "start": "2027-02-10",
-              "due": "2027-02-13",
+              "start": "2026-11-30",
+              "due": "2026-12-12",
               "forecast": true
             },
             {
@@ -752,8 +554,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2027-02-14",
-              "due": "2027-02-17",
+              "start": "2026-12-13",
+              "due": "2026-12-25",
               "forecast": true
             },
             {
@@ -763,41 +565,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2027-02-18",
-              "due": "2027-02-21",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10554",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10554",
-              "summary": "[Make a claim – claim fee] Pay and claim submitted pages open for users who didn't make the claim",
-              "type": "Bug",
-              "status": "In Progress",
-              "category": "indeterminate",
-              "start": "2027-02-22",
-              "due": "2027-02-25",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10555",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10555",
-              "summary": "[Claims list] Claims against you table shows case references without hyphens again",
-              "type": "Bug",
-              "status": "In Progress",
-              "category": "indeterminate",
-              "start": "2027-02-26",
-              "due": "2027-03-01",
-              "forecast": true
-            },
-            {
-              "key": "HDPI-10556",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10556",
-              "summary": "[Claims list] One case that can't be read hides every claim you've made",
-              "type": "Bug",
-              "status": "In Progress",
-              "category": "indeterminate",
-              "start": "2027-03-02",
-              "due": "2027-03-05",
+              "start": "2026-12-26",
+              "due": "2027-01-07",
               "forecast": true
             },
             {
@@ -807,8 +576,8 @@
               "type": "Story",
               "status": "Withdrawn",
               "category": "done",
-              "start": "2027-03-06",
-              "due": "2027-03-09",
+              "start": "2027-01-08",
+              "due": "2027-01-20",
               "forecast": true
             },
             {
@@ -818,8 +587,8 @@
               "type": "Story",
               "status": "Closed",
               "category": "done",
-              "start": "2027-03-10",
-              "due": "2027-03-13",
+              "start": "2027-01-21",
+              "due": "2027-02-02",
               "forecast": true
             },
             {
@@ -829,8 +598,8 @@
               "type": "Story",
               "status": "In Review",
               "category": "indeterminate",
-              "start": "2027-03-14",
-              "due": "2027-03-17",
+              "start": "2027-02-03",
+              "due": "2027-02-15",
               "forecast": true
             },
             {
@@ -840,8 +609,8 @@
               "type": "Task",
               "status": "In Progress",
               "category": "indeterminate",
-              "start": "2027-03-18",
-              "due": "2027-03-21",
+              "start": "2027-02-16",
+              "due": "2027-02-28",
               "forecast": true
             },
             {
@@ -851,8 +620,8 @@
               "type": "Story",
               "status": "In Review",
               "category": "indeterminate",
-              "start": "2027-03-22",
-              "due": "2027-03-25",
+              "start": "2027-03-01",
+              "due": "2027-03-13",
               "forecast": true
             },
             {
@@ -862,7 +631,7 @@
               "type": "Task",
               "status": "New",
               "category": "new",
-              "start": "2027-03-26",
+              "start": "2027-03-14",
               "due": "2027-03-31",
               "forecast": true
             }
@@ -1441,8 +1210,8 @@
     {
       "key": "HDPI-10496",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10496",
-      "status": "In Progress",
-      "category": "indeterminate"
+      "status": "Closed",
+      "category": "done"
     },
     {
       "key": "HDPI-10524",
@@ -1472,8 +1241,8 @@
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 115,
-    "itemsDone": 53,
+    "items": 94,
+    "itemsDone": 37,
     "undated": 0
   }
 }
