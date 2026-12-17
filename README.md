@@ -23,7 +23,7 @@ decisions. It's published with GitHub Pages and rebuilt every weekday morning.
    cft-workspace uses (`npm run fetch`). It uses `scripts/lib/roadmap-runner.ts`, a copy of
    the generator behind cft-workspace's `/pcs:roadmap` poster. It saves
    `data/snapshots/<date>.json` and commits it. The site is built only from these
-   snapshots, and together they give the burn-up chart.
+   snapshots, and together they give the story and bug burn-down charts.
 2. Updates the QA readiness report of each active release on Confluence (below).
 3. Builds the site with Eleventy and the [GOV.UK Eleventy plugin](https://govuk-eleventy-plugin.x-govuk.org/),
    and deploys it to GitHub Pages.
@@ -36,8 +36,9 @@ If Jira can't be read, the site is still built from the last snapshot and shows 
 This is a public site.
 
 - From Jira, a snapshot keeps only each epic's key, summary, status, dates and child-item
-  counts; each child ticket's key, summary (title), status, status category and start and due
-  dates (Tests are left out); and the key and status of any linked issue in another project.
+  counts; each child ticket's key, summary (title), issue type, status, status category and
+  start and due dates (stories and tasks only, not withdrawn ones); the key and status of each bug with a lane label, but
+  not its summary; and the key and status of any linked issue in another project.
   Descriptions, comments, assignees and every other field are never kept.
 - A ticket without both a start and a due date in Jira gets a forecast instead: the undated
   tickets in an epic are laid end to end, in the order of the number their summary starts with,

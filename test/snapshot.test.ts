@@ -1,8 +1,8 @@
 // Runs the real generator's buildModel.
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildModel, twgQuery, type Config, type Issue } from '../scripts/lib/roadmap-runner.ts'
-import { itemRows, toSnapshot } from '../scripts/lib/snapshot.ts'
+import { bugJql, buildModel, twgQuery, type Config, type Issue } from '../scripts/lib/roadmap-runner.ts'
+import { itemRows, toSnapshot, withoutChannelLabel, withoutDuplicates } from '../scripts/lib/snapshot.ts'
 
 const CFG: Config = {
   title: 'Test roadmap', project: 'HDPI', jira_url: 'https://jira.example/', start: '2026-11-02',
@@ -33,6 +33,8 @@ function backlog(): Issue[] {
     issue('HDPI-12', { parent: { key: 'HDPI-1' }, summary: '1. First ticket', description: 'never published',
       assignee: { displayName: 'A Person' } }),
     issue('HDPI-13', { parent: { key: 'HDPI-1' }, issuetype: { name: 'Test' } }),
+    issue('HDPI-14', { parent: { key: 'HDPI-1' }, issuetype: { name: 'Bug' }, customfield_10015: '2026-10-01', duedate: '2027-06-30' }),
+    issue('HDPI-15', { parent: { key: 'HDPI-1' }, status: { name: 'Withdrawn', statusCategory: { key: 'done' } } }),
   ]
 }
 
@@ -51,17 +53,17 @@ describe('toSnapshot', () => {
     assert.ok(!JSON.stringify(s).includes('A Person'))
   })
 
-  test('keeps only public-safe ticket fields, leaving out Tests', () => {
+  test('keeps only public-safe ticket fields, leaving out bugs, Tests and withdrawn tickets', () => {
     const items = s.lanes[0].rows.find((x) => x.key === 'HDPI-1')!.items!
     assert.deepEqual(items.map((i) => i.key), ['HDPI-12', 'HDPI-11'])
     assert.deepEqual(Object.keys(items[0]).sort(),
-      ['category', 'due', 'forecast', 'key', 'start', 'status', 'summary', 'url'])
-    assert.deepEqual(items[1], { key: 'HDPI-11', url: 'https://jira.example/browse/HDPI-11', summary: '2. Child ticket title',
+      ['category', 'due', 'forecast', 'key', 'start', 'status', 'summary', 'type', 'url'])
+    assert.deepEqual(items[1], { key: 'HDPI-11', url: 'https://jira.example/browse/HDPI-11', summary: '2. Child ticket title', type: 'Story',
       status: 'Done', category: 'done', start: '2026-12-17', due: '2027-01-31', forecast: true })
     assert.deepEqual(s.lanes[0].rows.find((x) => x.key === 'HDPI-3')!.items, [])
   })
 
-  test('counts child items, leaving out Tests', () => {
+  test('counts stories and tasks, leaving out bugs, Tests and withdrawn tickets', () => {
     const r = s.lanes[0].rows.find((x) => x.key === 'HDPI-1')!
     assert.equal(r.total, 2)
     assert.equal(r.counts.done, 1)
@@ -76,6 +78,15 @@ describe('toSnapshot', () => {
   test('lists links to other Jira projects only', () => {
     assert.deepEqual(s.dependencies, [{ epic: 'HDPI-1', relation: 'is blocked by', linked: 'RDCC-7',
       linkedUrl: 'https://jira.example/browse/RDCC-7', linkedStatus: 'In Review', linkedCategory: 'indeterminate' }])
+  })
+
+  test('keeps only each bug\'s key, link and status', () => {
+    const withBugs = toSnapshot(CFG, buildModel(CFG, backlog(), '2026-11-20'), new Date('2026-11-20T06:00:00Z'), [
+      issue('HDPI-50', { issuetype: { name: 'Bug' }, summary: 'A detailed defect', status: DONE }),
+    ])
+    assert.deepEqual(withBugs.bugs, [{ key: 'HDPI-50', url: 'https://jira.example/browse/HDPI-50', status: 'Done', category: 'done' }])
+    assert.ok(!JSON.stringify(withBugs).includes('A detailed defect'))
+    assert.deepEqual(s.bugs, [])
   })
 
   test('dates the snapshot', () => {
@@ -122,7 +133,7 @@ describe('itemRows', () => {
       child('HDPI-2', '2. Start only', { customfield_10015: '2026-11-16' }),
       child('HDPI-3', '3. Undated'),
     ], '2026-11-02', '2027-03-31', browse)
-    assert.deepEqual(rows[0], { key: 'HDPI-1', url: browse('HDPI-1'), summary: '1. Dated', status: 'New', category: 'new',
+    assert.deepEqual(rows[0], { key: 'HDPI-1', url: browse('HDPI-1'), summary: '1. Dated', type: 'Story', status: 'New', category: 'new',
       start: '2026-11-16', due: '2026-11-27', forecast: false })
     assert.deepEqual(rows.slice(1).map((r) => [r.key, r.start, r.due, r.forecast]),
       [['HDPI-2', '2026-11-02', '2027-01-15', true], ['HDPI-3', '2027-01-16', '2027-03-31', true]])
@@ -154,4 +165,29 @@ describe('start date fallback', () => {
     assert.equal(a.customfield_10015, '2026-11-11')
     assert.equal(b.customfield_10015, '2026-11-02')
   })
+})
+
+describe('withoutChannelLabel', () => {
+  test('drops the leading CUI from epic names only', () => {
+    const out = withoutChannelLabel([
+      epic('HDPI-1', { summary: 'CUI Private Landlord - Make a possession claim online' }),
+      issue('HDPI-2', { summary: 'CUI counterclaim, standalone' }),
+      epic('HDPI-3', { summary: 'Private Landlord - Enforce' }),
+    ])
+    assert.deepEqual(out.map((i) => i.summary), [
+      'Private Landlord - Make a possession claim online', 'CUI counterclaim, standalone', 'Private Landlord - Enforce',
+    ])
+  })
+})
+
+describe('withoutDuplicates', () => {
+  test('leaves out the tickets closed as duplicates', () => {
+    const out = withoutDuplicates([issue('HDPI-1'), issue('HDPI-2', { status: DONE }), issue('HDPI-3')], new Set(['HDPI-2']))
+    assert.deepEqual(out.map((i) => i.key), ['HDPI-1', 'HDPI-3'])
+  })
+})
+
+test('bugJql asks for every bug with a lane label, leaving out duplicates', () => {
+  assert.equal(bugJql(CFG), 'project = HDPI AND issuetype = Bug AND labels in ("PrivateLandlord") ' +
+    'AND (resolution is EMPTY OR resolution != Duplicate) ORDER BY key')
 })

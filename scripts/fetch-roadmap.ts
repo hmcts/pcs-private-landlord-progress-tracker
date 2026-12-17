@@ -11,8 +11,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { inside } from './lib/paths.ts'
-import { buildModel, fetchIssues, loadConfig, renderPdf } from './lib/roadmap-runner.ts'
-import { toSnapshot } from './lib/snapshot.ts'
+import { bugJql, buildModel, fetchIssues, loadConfig, renderPdf, twgQuery } from './lib/roadmap-runner.ts'
+import { toSnapshot, withoutChannelLabel, withoutDuplicates } from './lib/snapshot.ts'
 import { publicRunner } from './public-twg.ts'
 
 const { values } = parseArgs({
@@ -26,9 +26,17 @@ const now = new Date()
 const today = values.today ?? now.toISOString().slice(0, 10)
 if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`--today must be YYYY-MM-DD, got "${today}"`)
 const cfg = loadConfig(values.config!)
-const { issues, epics } = fetchIssues(cfg, publicRunner())
+const run = publicRunner()
+const fetched = fetchIssues(cfg, run)
+const epicKeys = fetched.issues.filter((i) => i.issuetype.name === 'Epic').map((i) => i.key)
+const duplicates = new Set(epicKeys.length
+  ? twgQuery(`parent in (${epicKeys.join(',')}) AND resolution = Duplicate`, run, 'summary').map((i) => i.key)
+  : [])
+const issues = withoutChannelLabel(withoutDuplicates(fetched.issues, duplicates))
+const { epics } = fetched
 const model = buildModel(cfg, issues, today)
-const snapshot = toSnapshot(cfg, model, now)
+const bugs = twgQuery(bugJql(cfg), run, 'status')
+const snapshot = toSnapshot(cfg, model, now, bugs)
 
 mkdirSync('data/snapshots', { recursive: true })
 const out = inside('data/snapshots', join('data/snapshots', `${today}.json`))
@@ -39,5 +47,5 @@ await renderPdf(model, 'build/roadmap.pdf')
 
 const t = snapshot.totals
 console.error(`${epics} epics fetched, ${t.epics} on the roadmap, ${t.undated} undated, ` +
-  `${snapshot.clashes.length} clashes, ${snapshot.dependencies.length} external dependencies`)
+  `${snapshot.clashes.length} clashes, ${snapshot.dependencies.length} external dependencies, ${bugs.length} bugs`)
 console.log(out)

@@ -1,4 +1,4 @@
-# The QA readiness report for the Private Landlord feature in epic HDPI-10260 (CUI Private Landlord - Respond to a defendant's response online).
+# The QA readiness report for the Private Landlord feature in epic HDPI-10260 (Private Landlord - Respond to a possession claim online, the defendant's response).
 # The fields are explained in README.md, "QA readiness report". This file is public: put only
 # repo names, commit SHAs, PR numbers, Sonar keys, Jira keys, page ids, Jenkins job names, E2E tags and spec
 # paths in it.

@@ -5,7 +5,7 @@
 # - id: DEC-001                # DEC- then a number (D- is taken by RAID dependencies)
 #   date: "2026-11-11"         # when the decision was made
 #   area: journey              # eligibility | about-you | defendants | tenancy-and-grounds | notice |
-#                              # rent-arrears | check-and-submit | pay | journey | other
+#                              # rent-arrears | check-and-submit | pay | journey | respond-to-claim | other
 #   title: Short, plain statement of what the decision is about
 #   decision: One or two sentences saying what was decided
 #   outcome: fix               # fix | keep | open-question
@@ -358,7 +358,7 @@
   date: "2026-11-20"
   area: other
   title: What goes in the defendant's claim pack
-  decision: The claim pack posted to each defendant will hold the claim form, every document the claimant uploaded while making the claim, the access code letter, the blank defence and counterclaim form, and the Housing Loss Prevention Advice Service (HLPAS) leaflet. Today it holds only the claim form, the access code letter and the blank forms.
+  decision: The claim pack posted to each defendant will hold the claim form, every document the claimant uploaded while making the claim, the access code letter and the blank defence and counterclaim form. Bulk print adds the Housing Loss Prevention Advice Service (HLPAS) leaflet when it posts the pack. Today it holds only the claim form, the access code letter and the blank forms.
   outcome: fix
 
 - id: DEC-045
@@ -426,11 +426,11 @@
   outcome: open-question
 
 - id: DEC-055
-  date: "2026-12-01"
+  date: "2026-12-10"
   area: eligibility
   title: How private landlords find the service
-  decision: "A GOV.UK start page is unlikely before national rollout, and private landlords are unlikely to go national in the first release, so access may follow the social landlord rollout. Decide where the service's entry point is hosted and how private landlords are given access to it."
-  outcome: open-question
+  decision: "The GOV.UK start page’s Start now button will point to this service. The service already checks the property’s postcode at the start, and will send anyone it cannot deal with yet to Possession Claim Online (PCOL). We are confirming this with the GOV.UK content team."
+  outcome: fix
 
 - id: DEC-056
   date: "2026-12-01"
@@ -545,25 +545,25 @@
   outcome: keep
 
 - id: DEC-072
-  date: "2026-12-03"
+  date: "2026-12-10"
   area: check-and-submit
   title: Underlessee and mortgagee section of the claim form for private landlords
-  decision: "The private landlord journey does not ask about underlessees or mortgagees, so the section is expected to be removed from the private landlord claim form rather than answered 'no'. The service team is checking the whole claim form against the private landlord screens and will say what to remove or add. The claim form template is not changed until then. On the afternoon call we suggested answering 'no' in the section rather than removing it. The service team will put both options to the judges, and check whether the private landlord journey asks anything the social landlord journey does not."
-  outcome: open-question
+  decision: "The private landlord journey does not ask about underlessees or mortgagees, and the section is removed from the private landlord claim. On a legal representative’s claim for a private landlord the answer is recorded as no and the pages are not shown. The service team is updating the claim form."
+  outcome: fix
 
 - id: DEC-073
-  date: "2026-12-03"
+  date: "2026-12-10"
   area: rent-arrears
   title: The rent statement is a separate document in the claim pack
-  decision: "The rent arrears the claimant enters produce their own rent statement document, sent with the claim form as a supporting document rather than printed on it. Its template is being drafted from the rent statements social landlords upload, and will go to the judiciary for review. The UCD team sent a draft template on 3 December, and the service team is sending it to the judges."
-  outcome: open-question
+  decision: "The claim pack includes a rent statement as a separate supporting document: the one the claimant uploaded, or the one the service generates from the rent arrears they entered. The template is agreed."
+  outcome: keep
 
 - id: DEC-074
-  date: "2026-12-03"
+  date: "2026-12-10"
   area: rent-arrears
   title: The manual rent statement screens are the final design
-  decision: "The screens for entering a rent statement by hand are expected to be the final design, with sign-off due on 2026-12-04."
-  outcome: open-question
+  decision: "The screens for entering a rent statement by hand are the final design and are built. The service team is signing them off from the demo video."
+  outcome: keep
 
 - id: DEC-075
   date: "2026-12-08"
@@ -573,11 +573,11 @@
   outcome: fix
 
 - id: DEC-076
-  date: "2026-12-08"
+  date: "2026-12-14"
   area: other
   title: Hearing case type for a private landlord claim
-  decision: "Possession claims are given a hearing case type and subtype only when the claimant is a social or community landlord, so a private landlord claim, from the citizen journey or a legal representative, reaches the hearings service without one. To decide: the case type and subtype a private landlord claim should have."
-  outcome: open-question
+  decision: "A private landlord claim, from the citizen journey or a legal representative, reaches the hearings service without a case type or subtype, because they are given only when the claimant is a social or community landlord. A private landlord claim will get the private landlord case types in Common Reference Data: AAA3-RA-PL when it has a rent arrears ground and AAA3-RNA-PL when it has none, each with one subtype of the same key."
+  outcome: fix
 
 - id: DEC-077
   date: "2026-12-08"
@@ -608,13 +608,118 @@
   outcome: fix
 
 - id: DEC-081
-  date: "2026-12-08"
+  date: "2026-12-10"
   area: eligibility
   title: What the private landlord journey tells a solicitor
-  decision: "The private landlord journey sends a solicitor making a claim to MyHMCTS. To decide: the wording of that page once legal representatives can make private landlord claims in MyHMCTS, and when it can go live."
-  outcome: open-question
+  decision: "The page stays as it is. It sends a solicitor making a private landlord claim to MyHMCTS, where legal representatives can now make claims for private landlords."
+  outcome: keep
 
 - id: DEC-082
+  date: "2026-12-10"
+  area: respond-to-claim
+  title: A defendant whose legal representative is not filling in the response
+  decision: "Closed with no change: the legal representative questions stay as they are in the response."
+  outcome: keep
+
+- id: DEC-083
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Disputing other parts of the claim
+  decision: "The defendant can write their defence or upload one that includes a statement of truth. To decide: the No answer, which the design does not show; whether the later upload page still applies when a defence has been uploaded; the 6,500 character limit; and whether a claim with only rent arrears grounds skips the page."
+  outcome: open-question
+
+- id: DEC-084
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Payments made since the claim
+  decision: "The social landlord response asks whether the defendant has paid any money to the claimant since the claim was made. The private landlord design asks only about agreements to repay. To decide: whether to ask about payments made."
+  outcome: open-question
+
+- id: DEC-085
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Household and circumstances are optional
+  decision: "The defendant can now choose not to give details of their household and circumstances, but the page still says they must answer these questions. To decide: the page wording."
+  outcome: open-question
+
+- id: DEC-086
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The breathing space question
+  decision: "A new question asks a defendant facing a rent arrears claim whether they are in a breathing space (debt respite scheme). To decide: where it goes in the response, and whether the start date and details are asked only when the answer is Yes."
+  outcome: open-question
+
+- id: DEC-087
+  date: "2026-12-10"
+  area: respond-to-claim
+  title: Contact by text message
+  decision: "Closed with no change: the text message contact answer stays as it is in the response."
+  outcome: keep
+
+- id: DEC-088
+  date: "2026-12-10"
+  area: respond-to-claim
+  title: A response for a property in Wales
+  decision: "Closed with no change to the response for a property in Wales."
+  outcome: keep
+
+- id: DEC-089
+  date: "2026-12-10"
+  area: respond-to-claim
+  title: Mortgage provider on the notice page
+  decision: "Closed with no change: the notice page wording stays as it is."
+  outcome: keep
+
+- id: DEC-090
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: Confirmation email for a defendant who chose post
+  decision: "The response submitted page says a confirmation email has been sent, even if the defendant chose to get updates by post only. To decide: what the page says to them."
+  outcome: open-question
+
+- id: DEC-091
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The private landlord tenancy types in the response
+  decision: "The defendant is asked whether the tenancy type the claimant gave is correct. To decide: how the private landlord tenancy types (assured, regulated, excluded and other) are shown, and whether an excluded tenancy or licence changes any page."
+  outcome: open-question
+
+- id: DEC-092
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The rest of check your answers and the statement of truth
+  decision: "The design for check your answers shows only the first three sections. To decide: the remaining sections and the statement of truth."
+  outcome: open-question
+
+- id: DEC-093
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: An offer to pay in instalments after "I'm not sure"
+  decision: "A defendant who answers \"I'm not sure\" to whether they have agreed to repay the arrears is offered the chance to pay in instalments, as they are after \"No\". The offer page's opening sentence is reworded to fit both answers."
+  outcome: fix
+
+- id: DEC-094
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: The reference on the response submitted page
+  decision: "The response submitted page shows the case number, the 16-digit reference the defendant already sees on their dashboard and letters, rather than a separate response reference."
+  outcome: fix
+
+- id: DEC-095
+  date: "2026-12-08"
+  area: respond-to-claim
+  title: What happens after a defendant says they are in a breathing space
+  decision: "The response asks a defendant facing a rent arrears claim whether they are in a breathing space, but nothing follows from the answer. To decide: whether it is shown on the case and in the response, whether court staff get a task to check it, and whether it stops the claimant applying to enforce."
+  outcome: open-question
+
+- id: DEC-096
+  date: "2026-12-08"
+  area: journey
+  title: The starting screens for legal representatives in MyHMCTS
+  decision: "The opening screens for a legal representative making a claim in MyHMCTS follow the agreed professional journeys design. Every legal representative is asked who they are making the claim for: their own organisation, a client, or as a litigation friend. A solicitor acting for a client enters the client's name and registered address, which is not used for serving documents. Contact details stay those of the firm. Mortgage lenders and other claimant types are not yet able to use the service."
+  outcome: fix
+
+- id: DEC-097
   date: "2026-12-08"
   area: rent-arrears
   title: Saving the same start date keeps changes to a period
@@ -622,7 +727,7 @@
   outcome: fix
   ref: HDPI-10457
 
-- id: DEC-083
+- id: DEC-098
   date: "2026-12-08"
   area: rent-arrears
   title: A start date with no rent due yet is refused
@@ -630,7 +735,7 @@
   outcome: fix
   ref: HDPI-10458
 
-- id: DEC-084
+- id: DEC-099
   date: "2026-12-08"
   area: rent-arrears
   title: A rent statement that shows nothing owed can't be continued from
@@ -638,7 +743,7 @@
   outcome: fix
   ref: HDPI-10060
 
-- id: DEC-085
+- id: DEC-100
   date: "2026-12-09"
   area: rent-arrears
   title: Changing the date a period's rent was due
@@ -646,7 +751,7 @@
   outcome: open-question
   ref: HDPI-10060
 
-- id: DEC-086
+- id: DEC-101
   date: "2026-12-09"
   area: rent-arrears
   title: Switching away from a created rent statement
@@ -654,7 +759,7 @@
   outcome: open-question
   ref: HDPI-10060
 
-- id: DEC-087
+- id: DEC-102
   date: "2026-12-09"
   area: rent-arrears
   title: Limits on amounts in a rent statement
@@ -662,7 +767,7 @@
   outcome: open-question
   ref: HDPI-10060
 
-- id: DEC-088
+- id: DEC-103
   date: "2026-12-09"
   area: rent-arrears
   title: Whether a rent statement grows over time
@@ -670,7 +775,7 @@
   outcome: open-question
   ref: HDPI-10060
 
-- id: DEC-089
+- id: DEC-104
   date: "2026-12-09"
   area: rent-arrears
   title: Changing the rent to weekly from the rent arrears summary
@@ -678,7 +783,7 @@
   outcome: open-question
   ref: HDPI-10060
 
-- id: DEC-090
+- id: DEC-105
   date: "2026-12-09"
   area: rent-arrears
   title: Check your answers cards for a created rent statement
@@ -686,7 +791,7 @@
   outcome: open-question
   ref: HDPI-10060
 
-- id: DEC-091
+- id: DEC-106
   date: "2026-12-09"
   area: rent-arrears
   title: The words for adding a payment
@@ -694,7 +799,7 @@
   outcome: open-question
   ref: HDPI-10060
 
-- id: DEC-092
+- id: DEC-107
   date: "2026-12-09"
   area: rent-arrears
   title: Change links on a rent statement period

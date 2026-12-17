@@ -1,4 +1,4 @@
-// Inline SVG charts for the site, drawn from snapshots: the roadmap timeline and the burn-up.
+// Inline SVG charts for the site, drawn from snapshots: the roadmap timeline and the burn-down.
 //
 // Independent of the generator, so the site builds from committed snapshots alone.
 // Each chart is decorative-plus-summary (role="img" with a title and description); the page
@@ -153,8 +153,10 @@ export function roadmapSvg(s: Snapshot, today: string): string {
     const c = s.lanes[0].colour
     const ly = bottom + 12
     let lx = 14
-    for (const [label, cat, forecast] of [['Done', 'done', false], ['In progress', 'indeterminate', false],
-      ['To do', 'new', false], ['Forecast: no dates in Jira yet', 'new', true]] as const) {
+    const keys: [string, string, boolean][] = [['Done', 'done', false], ['In progress', 'indeterminate', false],
+      ['To do', 'new', false]]
+    if (items.some((i) => i.forecast)) keys.push(['Forecast: no dates in Jira yet', 'new', true])
+    for (const [label, cat, forecast] of keys) {
       out.push(`<rect x="${lx}" y="${ly}" width="22" height="12" rx="2" ${itemStyle(c, cat, forecast)}/>`,
         `<text x="${lx + 28}" y="${ly + 10}" font-size="12" fill="${INK}">${label}</text>`)
       lx += 28 + label.length * 7 + 20
@@ -180,33 +182,77 @@ export function roadmapSvg(s: Snapshot, today: string): string {
 
 export interface BurnupPoint { date: string; items: number; itemsDone: number }
 
-/** Scope (all child items) and done items over time, one point per snapshot. */
-export function burnupSvg(points: BurnupPoint[]): string {
+/** Items and done items in each snapshot, counting only the tickets `keep` accepts. */
+export function burndownPoints(snapshots: Snapshot[], keep: (i: ItemRow) => boolean): BurnupPoint[] {
+  return snapshots.map((s) => {
+    const items = s.lanes.flatMap((l) => l.rows.flatMap((r) => r.items ?? [])).filter(keep)
+    return { date: s.date, items: items.length, itemsDone: items.filter((i) => i.category === 'done').length }
+  })
+}
+
+/**
+ * Bugs and done bugs in each snapshot: those fetched by label plus any Bug under an epic, each
+ * counted once.
+ */
+export function bugPoints(snapshots: Snapshot[]): BurnupPoint[] {
+  return snapshots.map((s) => {
+    const done = new Map<string, boolean>()
+    for (const b of s.bugs ?? []) done.set(b.key, b.category === 'done')
+    for (const i of s.lanes.flatMap((l) => l.rows.flatMap((r) => r.items ?? []))) {
+      if (i.type === 'Bug') done.set(i.key, i.category === 'done')
+    }
+    return { date: s.date, items: done.size, itemsDone: [...done.values()].filter(Boolean).length }
+  })
+}
+
+export interface BurndownOptions {
+  id: string
+  title: string
+  noun: string // what is counted, e.g. "stories and tasks"
+  colour: string
+  trend: boolean // draw a dotted line from the items left on the first day to none on the last
+  start?: string
+  end?: string
+}
+
+/** Items not yet done, from `start` to `end`. */
+export function burndownSvg(points: BurnupPoint[], o: BurndownOptions): string {
+  const { id, title, noun, colour, trend, start = '2026-12-01', end = '2027-04-01' } = o
   const W = 960
   const H = 260
   const L = 48
   const R = W - 16
   const T = 16
   const B = H - 32
-  const max = Math.max(1, ...points.map((p) => p.items))
-  const t0 = t(points[0].date)
-  const t1 = Math.max(t0 + DAY, t(points.at(-1)!.date))
+  const shown = points.filter((p) => p.date >= start && p.date <= end)
+  const left = (p: BurnupPoint) => p.items - p.itemsDone
+  const max = Math.max(1, ...shown.map(left))
+  const t0 = t(start)
+  const t1 = t(end)
   const px = (d: string) => L + ((t(d) - t0) / (t1 - t0)) * (R - L)
   const py = (v: number) => B - (v / max) * (B - T)
-  const line = (k: 'items' | 'itemsDone') => points.map((p, i) => `${i ? 'L' : 'M'}${px(p.date)} ${py(p[k])}`).join(' ')
 
   const out: string[] = []
   for (const v of [0, Math.round(max / 2), max]) {
     out.push(`<line x1="${L}" y1="${py(v)}" x2="${R}" y2="${py(v)}" stroke="${GRID}"/>`,
       `<text x="${L - 6}" y="${py(v) + 4}" text-anchor="end" font-size="12" fill="${SUB}">${v}</text>`)
   }
-  out.push(`<text x="${L}" y="${H - 8}" font-size="12" fill="${SUB}">${fmtDate(points[0].date)}</text>`,
-    `<text x="${R}" y="${H - 8}" text-anchor="end" font-size="12" fill="${SUB}">${fmtDate(points.at(-1)!.date)}</text>`,
-    `<path d="${line('items')}" fill="none" stroke="${SUB}" stroke-width="2" stroke-dasharray="6 4"/>`,
-    `<path d="${line('itemsDone')}" fill="none" stroke="#00703c" stroke-width="3"/>`)
-  const last = points.at(-1)!
-  const desc = `On ${fmtDate(last.date)}, ${last.itemsDone} of ${last.items} child items were done.`
+  out.push(`<text x="${L}" y="${H - 8}" font-size="12" fill="${SUB}">${fmtDate(start)}</text>`,
+    `<text x="${R}" y="${H - 8}" text-anchor="end" font-size="12" fill="${SUB}">${fmtDate(end)}</text>`)
+  if (shown.length && trend) {
+    out.push(`<path d="M${px(start)} ${py(left(shown[0]))} L${px(end)} ${py(0)}" fill="none" stroke="${SUB}" ` +
+      `stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`)
+  }
+  if (shown.length) {
+    out.push(`<path d="${shown.map((p, i) => `${i ? 'L' : 'M'}${px(p.date)} ${py(left(p))}`).join(' ')}" fill="none" ` +
+      `stroke="${colour}" stroke-width="3"/>`)
+  }
+  const last = shown.at(-1)
+  const desc = !last
+    ? `No snapshots between ${fmtDate(start)} and ${fmtDate(end)}.`
+    : `On ${fmtDate(last.date)}, ${left(last)} of ${last.items} ${noun} were still to do` +
+      (trend ? `, against a target of none by ${fmtDate(end)}.` : '.')
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" ` +
-    `aria-labelledby="burnup-title burnup-desc" ${FONT}><title id="burnup-title">Burn-up</title>` +
-    `<desc id="burnup-desc">${esc(desc)}</desc>${out.join('')}</svg>`
+    `aria-labelledby="${id}-title ${id}-desc" ${FONT}><title id="${id}-title">${esc(title)}</title>` +
+    `<desc id="${id}-desc">${esc(desc)}</desc>${out.join('')}</svg>`
 }

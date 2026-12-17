@@ -35,7 +35,7 @@ function pdfText(path: string): string {
 const pages = (path: string) => (readFileSync(path, 'latin1').match(/\/Type \/Page\b/g) ?? []).length
 
 describe('renderPdf stories and tasks pages', () => {
-  test('lists each epic\'s child items after the poster, in title order, without Tests', async () => {
+  test('lists each epic\'s child items after the poster, in title order, without bugs, Tests or withdrawn tickets', async () => {
     const issues = [
       epic('HDPI-1', { summary: 'Make a claim' }),
       epic('HDPI-2', { summary: 'Respond to a claim' }),
@@ -43,18 +43,22 @@ describe('renderPdf stories and tasks pages', () => {
       issue('HDPI-11', { parent: { key: 'HDPI-1' }, summary: '1. Start page', customfield_10015: '2026-12-01', duedate: '2026-12-01' }),
       issue('HDPI-13', { parent: { key: 'HDPI-1' }, summary: 'Claim form template (Product Cat Ref: X)', issuetype: { name: 'Task' } }),
       issue('HDPI-14', { parent: { key: 'HDPI-1' }, summary: 'Regression pack', issuetype: { name: 'Test' } }),
+      issue('HDPI-15', { parent: { key: 'HDPI-1' }, summary: 'Broken back link', issuetype: { name: 'Bug' } }),
+      issue('HDPI-16', { parent: { key: 'HDPI-1' }, summary: 'Dropped page', status: { name: 'Withdrawn', statusCategory: { key: 'done' } } }),
     ]
     const out = join(tmp, 'small.pdf')
     await renderPdf(buildModel(CFG, issues, '2026-11-25'), out, { fonts: 'builtin', compress: false })
     assert.equal(pages(out), 2)
     const t = pdfText(out)
-    for (const s of ['Test roadmap: stories and tasks', '3 child items in 2 HDPI epics', 'page 2 of 2', '0/3 done',
+    for (const s of ['Test roadmap: stories and tasks', '3 stories and tasks in 2 HDPI epics', 'page 2 of 2', '0/3 done',
       'HDPI-11', '1. Start page', '01 Dec 2026', '02 Dec', '03 Dec', 'Claim form template', 'No dates in Jira',
       'no child items', 'No stories or tasks in Jira yet.']) {
       assert.ok(t.includes(s), `missing "${s}"`)
     }
     assert.ok(t.indexOf('1. Start page') < t.indexOf('2. Property address'))
     assert.ok(!t.includes('Regression pack'), 'Tests are left out')
+    assert.ok(!t.includes('Broken back link'), 'bugs are left out')
+    assert.ok(!t.includes('Dropped page'), 'withdrawn tickets are left out')
     assert.ok(!t.includes('Product Cat Ref'), 'summaries are cleaned')
     assert.match(readFileSync(out, 'latin1'), /\/URI \(https:\/\/jira\.example\/browse\/HDPI-13\)/)
   })

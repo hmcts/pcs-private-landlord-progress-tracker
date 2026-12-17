@@ -30,7 +30,7 @@ export interface RaidEntry {
 
 export const DECISION_AREAS = [
   'eligibility', 'about-you', 'defendants', 'tenancy-and-grounds', 'notice',
-  'rent-arrears', 'check-and-submit', 'pay', 'journey', 'other',
+  'rent-arrears', 'check-and-submit', 'pay', 'journey', 'respond-to-claim', 'other',
 ] as const
 
 export const DECISION_OUTCOMES = ['fix', 'keep', 'open-question'] as const

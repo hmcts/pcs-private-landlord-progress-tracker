@@ -2,16 +2,18 @@
 //
 // The site is built only from snapshots, never from raw Jira, so this is the one place that
 // decides what reaches the public: epic key, summary, status, dates and child-item counts; each
-// child ticket's key, summary (title), status and dates; and for links to other Jira projects
-// only the linked key, its status and the link wording. Descriptions, comments, assignees and
+// child ticket's key, summary (title), issue type, status and dates; each bug's key and status,
+// but not its summary, which can describe a defect in detail; and for links to other Jira
+// projects only the linked key, its status and the link wording. Descriptions, comments, assignees and
 // every other field are never kept.
 
-import { addDays, clean, daysBetween, ticketOrder, type Config, type Issue, type Model } from './roadmap-runner.ts'
+import { addDays, clean, daysBetween, isRoadmapItem, ticketOrder, type Config, type Issue, type Model } from './roadmap-runner.ts'
 
 export interface ItemRow {
   key: string
   url: string
   summary: string
+  type: string // Jira issue type: Story or Task
   status: string
   category: string // new | indeterminate | done
   start: string
@@ -32,6 +34,13 @@ export interface EpicRow {
   counts: { done: number; indeterminate: number; new: number }
   clashes: number[] // clash numbers this epic takes part in
   items?: ItemRow[] // child tickets, excluding Tests; absent from snapshots taken before tickets were published
+}
+
+export interface BugRow {
+  key: string
+  url: string
+  status: string
+  category: string // new | indeterminate | done
 }
 
 export interface Dependency {
@@ -55,6 +64,7 @@ export interface Snapshot {
   clashes: { n: number; before: string; after: string; beforeDue: string; afterStart: string }[]
   withdrawn: string[]
   dependencies: Dependency[]
+  bugs?: BugRow[] // bugs carrying a lane label, whether or not they sit under an epic
   totals: { epics: number; epicsDone: number; items: number; itemsDone: number; undated: number }
 }
 
@@ -65,12 +75,12 @@ interface TwgLink { type: { name: string; inward?: string; outward?: string }; o
 const projectOf = (key: string) => key.split('-')[0]
 
 /**
- * One epic's child tickets in ticketOrder, leaving out Tests. Tickets with both a Jira start and
+ * One epic's stories and tasks that haven't been withdrawn, in ticketOrder. Tickets with both a Jira start and
  * due date keep them. The rest are laid end to end across start..end, each getting the same whole
  * number of days, and the last one runs to `end`.
  */
 export function itemRows(children: Issue[], start: string, end: string, browse: (key: string) => string): ItemRow[] {
-  const work = children.filter((c) => c.issuetype.name !== 'Test')
+  const work = children.filter(isRoadmapItem)
     .map((c) => ({ issue: c, key: c.key, summary: clean(c.summary) }))
     .sort(ticketOrder)
   const undated = work.filter((w) => !(w.issue.customfield_10015 && w.issue.duedate))
@@ -83,7 +93,7 @@ export function itemRows(children: Issue[], start: string, end: string, browse: 
   return work.map(({ issue: c, key, summary }) => {
     const f = forecast.get(key)
     return {
-      key, url: browse(key), summary, status: c.status.name, category: c.status.statusCategory.key,
+      key, url: browse(key), summary, type: c.issuetype.name, status: c.status.name, category: c.status.statusCategory.key,
       start: f ? f.start : c.customfield_10015!.slice(0, 10),
       due: f ? f.due : c.duedate!.slice(0, 10),
       forecast: !!f,
@@ -91,7 +101,7 @@ export function itemRows(children: Issue[], start: string, end: string, browse: 
   })
 }
 
-export function toSnapshot(cfg: Config, m: Model, generatedAt: Date): Snapshot {
+export function toSnapshot(cfg: Config, m: Model, generatedAt: Date, bugs: Issue[] = []): Snapshot {
   const browse = (key: string) => `${m.jiraUrl.replace(/\/$/, '')}/browse/${key}`
   const clashes = m.clashes.map(([before, after], i) => ({
     n: i + 1, before, after, beforeDue: m.dates.get(before)!.due!, afterStart: m.dates.get(after)!.start!,
@@ -138,6 +148,7 @@ export function toSnapshot(cfg: Config, m: Model, generatedAt: Date): Snapshot {
     generatedAt: generatedAt.toISOString(),
     title: m.title, project: m.project, jiraUrl: m.jiraUrl, start: m.start, end: m.end,
     lanes, clashes, withdrawn: m.withdrawn, dependencies,
+    bugs: bugs.map((b) => ({ key: b.key, url: browse(b.key), status: b.status.name, category: b.status.statusCategory.key })),
     totals: {
       epics: rows.length,
       epicsDone: rows.filter((r) => r.category === 'done').length,
@@ -146,4 +157,14 @@ export function toSnapshot(cfg: Config, m: Model, generatedAt: Date): Snapshot {
       undated: rows.filter((r) => !r.start).length,
     },
   }
+}
+
+/** Epic names without Jira's leading "CUI " channel label, which means nothing to the public. */
+export function withoutChannelLabel(issues: Issue[]): Issue[] {
+  return issues.map((i) => (i.issuetype.name === 'Epic' ? { ...i, summary: i.summary.replace(/^CUI\s+/, '') } : i))
+}
+
+/** Leaves out tickets closed as duplicates, which would otherwise show as done work. */
+export function withoutDuplicates(issues: Issue[], duplicates: Set<string>): Issue[] {
+  return issues.filter((i) => !duplicates.has(i.key))
 }

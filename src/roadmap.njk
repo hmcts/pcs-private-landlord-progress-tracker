@@ -11,8 +11,18 @@ description: The tickets in the epics labelled PrivateLandlord in the HDPI Jira 
 {% if roadmap.pdf %}<p class="govuk-body"><a class="govuk-link" href="/roadmap/roadmap.pdf" download>Download the A3 roadmap poster, with each epic's stories and tasks (PDF)</a></p>{% endif %}
 
 <div class="app-chart">{{ roadmap.svg }}</div>
-<p class="govuk-body-s">Each epic is followed by its tickets. Epic bars run from the epic's start date to its due date, and the dark part shows how many of its child items are done; a dashed epic bar means its dates come from its child items. Ticket bars are shaded by status: solid for done, mid-tone for in progress and pale for to do. A red outline marks a dependency clash.</p>
-<div class="govuk-inset-text">Tickets drawn with a <strong>dashed outline and a paler fill</strong> are a <strong>forecast</strong>, not a plan. They have no start and due dates in Jira yet, so they are spread evenly, end to end and in ticket-number order, across the whole timeline ({{ s.start | date }} to {{ s.end | date }}). They will move to their real dates once those are set in Jira.</div>
+
+{% if roadmap.storyBurndown %}
+<h2 class="govuk-heading-l">Story burn-down</h2>
+<p class="govuk-body">Stories and tasks across all epics still to do, from 1 December 2026 to 1 April 2027. The dotted line runs from the items left on 1 December to none on 1 April. The line rises when new items are added.</p>
+<div class="app-chart">{{ roadmap.storyBurndown }}</div>
+{% endif %}
+
+{% if roadmap.bugBurndown %}
+<h2 class="govuk-heading-l">Bug burn-down</h2>
+<p class="govuk-body">Private Landlord bugs still to do, from 1 December 2026 to 1 April 2027. The line rises when new bugs are raised and falls as they are fixed.</p>
+<div class="app-chart">{{ roadmap.bugBurndown }}</div>
+{% endif %}
 
 <h2 class="govuk-heading-l">Tickets</h2>
 {% for r in roadmap.rows %}
@@ -53,11 +63,5 @@ description: The tickets in the epics labelled PrivateLandlord in the HDPI Jira 
 <ul class="govuk-list govuk-list--bullet">
 {% for r in roadmap.rows %}{% if not r.start %}<li><a class="govuk-link" href="{{ r.url }}">{{ r.key }}</a> {{ r.summary }}</li>{% endif %}
 {% endfor %}</ul>
-{% endif %}
-
-{% if roadmap.burnup %}
-<h2 class="govuk-heading-l">Burn-up</h2>
-<p class="govuk-body">Child items across all epics: the dashed line is the total scope and the green line is the number done.</p>
-<div class="app-chart">{{ roadmap.burnup }}</div>
 {% endif %}
 {% endif %}
