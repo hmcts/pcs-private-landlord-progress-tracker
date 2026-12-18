@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "generatedAt": "2026-12-18T09:12:58.088Z",
+  "generatedAt": "2026-12-18T10:01:18.201Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -22,11 +22,11 @@
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 58,
+          "total": 59,
           "counts": {
             "done": 46,
             "indeterminate": 4,
-            "new": 8
+            "new": 9
           },
           "clashes": [],
           "items": [
@@ -455,9 +455,9 @@
               "type": "Story",
               "status": "New",
               "category": "new",
-              "start": "2026-11-30",
-              "due": "2026-12-19",
-              "forecast": true
+              "start": "2027-01-04",
+              "due": "2027-01-06",
+              "forecast": false
             },
             {
               "key": "HDPI-11790",
@@ -466,9 +466,9 @@
               "type": "Story",
               "status": "New",
               "category": "new",
-              "start": "2026-12-20",
-              "due": "2027-01-08",
-              "forecast": true
+              "start": "2027-01-07",
+              "due": "2027-01-12",
+              "forecast": false
             },
             {
               "key": "HDPI-11791",
@@ -477,9 +477,9 @@
               "type": "Story",
               "status": "New",
               "category": "new",
-              "start": "2027-01-09",
-              "due": "2027-01-28",
-              "forecast": true
+              "start": "2027-01-13",
+              "due": "2027-01-18",
+              "forecast": false
             },
             {
               "key": "HDPI-11792",
@@ -488,9 +488,9 @@
               "type": "Story",
               "status": "New",
               "category": "new",
-              "start": "2027-01-29",
-              "due": "2027-02-17",
-              "forecast": true
+              "start": "2027-01-19",
+              "due": "2027-01-20",
+              "forecast": false
             },
             {
               "key": "HDPI-11793",
@@ -499,9 +499,9 @@
               "type": "Story",
               "status": "New",
               "category": "new",
-              "start": "2027-02-18",
-              "due": "2027-03-09",
-              "forecast": true
+              "start": "2027-01-21",
+              "due": "2027-01-26",
+              "forecast": false
             },
             {
               "key": "HDPI-10073",
@@ -642,8 +642,8 @@
               "type": "Task",
               "status": "New",
               "category": "new",
-              "start": "2027-03-10",
-              "due": "2027-03-31",
+              "start": "2026-11-30",
+              "due": "2027-01-29",
               "forecast": true
             },
             {
@@ -667,6 +667,17 @@
               "start": "2027-01-04",
               "due": "2027-01-29",
               "forecast": false
+            },
+            {
+              "key": "HDPI-11801",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11801",
+              "summary": "Update claimsList.spec for the claimant-account claims page when private-landlord-make-a-claim-enabled is on",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-30",
+              "due": "2027-03-31",
+              "forecast": true
             }
           ]
         },
@@ -1259,8 +1270,8 @@
     {
       "key": "HDPI-10495",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10495",
-      "status": "In Review",
-      "category": "indeterminate"
+      "status": "Closed",
+      "category": "done"
     },
     {
       "key": "HDPI-10496",
@@ -1295,8 +1306,8 @@
     {
       "key": "HDPI-10621",
       "url": "https://hmcts.atlassian.net/browse/HDPI-10621",
-      "status": "New",
-      "category": "new"
+      "status": "In Progress",
+      "category": "indeterminate"
     },
     {
       "key": "HDPI-10623",
@@ -1320,7 +1331,7 @@
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 99,
+    "items": 100,
     "itemsDone": 46,
     "undated": 0
   }
