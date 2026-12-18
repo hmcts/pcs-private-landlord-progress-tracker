@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "generatedAt": "2026-12-18T06:11:17.106Z",
+  "generatedAt": "2026-12-18T09:09:11.544Z",
   "title": "PCS Private Landlord roadmap",
   "project": "HDPI",
   "jiraUrl": "https://hmcts.atlassian.net",
@@ -17,16 +17,16 @@
           "key": "HDPI-10019",
           "url": "https://hmcts.atlassian.net/browse/HDPI-10019",
           "summary": "Private Landlord - Make a possession claim online",
-          "status": "New",
-          "category": "new",
+          "status": "In Progress",
+          "category": "indeterminate",
           "start": "2026-12-01",
           "due": "2027-01-29",
           "derived": 0,
-          "total": 52,
+          "total": 58,
           "counts": {
             "done": 46,
             "indeterminate": 4,
-            "new": 2
+            "new": 8
           },
           "clashes": [],
           "items": [
@@ -449,6 +449,61 @@
               "forecast": false
             },
             {
+              "key": "HDPI-11789",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11789",
+              "summary": "38. Manage Case task list for a legal representative's claim",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2026-11-30",
+              "due": "2026-12-19",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-11790",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11790",
+              "summary": "39. Update a rent statement you created",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2026-12-20",
+              "due": "2027-01-08",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-11791",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11791",
+              "summary": "40. Apply to amend a submitted claim",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-09",
+              "due": "2027-01-28",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-11792",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11792",
+              "summary": "41. Caseworker amends a claim",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-29",
+              "due": "2027-02-17",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-11793",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11793",
+              "summary": "42. Caseworker creates a case from a paper claim (N5, with an optional N244 submitted with it), with the fee service request",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-18",
+              "due": "2027-03-09",
+              "forecast": true
+            },
+            {
               "key": "HDPI-10073",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10073",
               "summary": "Update the claim form template for a self-represented private landlord",
@@ -581,6 +636,17 @@
               "forecast": false
             },
             {
+              "key": "HDPI-10614",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-10614",
+              "summary": "Ask legal reps the Wales compliance questions on private landlord claims",
+              "type": "Task",
+              "status": "New",
+              "category": "new",
+              "start": "2027-03-10",
+              "due": "2027-03-31",
+              "forecast": true
+            },
+            {
               "key": "HDPI-10615",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10615",
               "summary": "Move the private landlord emails to Pebble templates in pcs-api",
@@ -598,9 +664,9 @@
               "type": "Task",
               "status": "New",
               "category": "new",
-              "start": "2026-11-30",
-              "due": "2027-03-31",
-              "forecast": true
+              "start": "2027-01-04",
+              "due": "2027-01-29",
+              "forecast": false
             }
           ]
         },
@@ -613,11 +679,11 @@
           "start": "2027-01-01",
           "due": "2027-02-28",
           "derived": 0,
-          "total": 14,
+          "total": 16,
           "counts": {
             "done": 0,
             "indeterminate": 0,
-            "new": 14
+            "new": 16
           },
           "clashes": [],
           "items": [
@@ -732,17 +798,6 @@
               "forecast": false
             },
             {
-              "key": "HDPI-10483",
-              "url": "https://hmcts.atlassian.net/browse/HDPI-10483",
-              "summary": "11. Income and expenses, priority debts and anything else to tell the court",
-              "type": "Story",
-              "status": "New",
-              "category": "new",
-              "start": "2027-02-16",
-              "due": "2027-02-16",
-              "forecast": false
-            },
-            {
               "key": "HDPI-10484",
               "url": "https://hmcts.atlassian.net/browse/HDPI-10484",
               "summary": "12. Breathing space",
@@ -774,6 +829,39 @@
               "start": "2027-02-24",
               "due": "2027-02-26",
               "forecast": false
+            },
+            {
+              "key": "HDPI-11794",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11794",
+              "summary": "15. A private landlord's claim details reach the response",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2026-11-30",
+              "due": "2027-01-08",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-11795",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11795",
+              "summary": "16. View the claim has no underlessee or mortgagee section on a private landlord's claim",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-01-09",
+              "due": "2027-02-17",
+              "forecast": true
+            },
+            {
+              "key": "HDPI-11796",
+              "url": "https://hmcts.atlassian.net/browse/HDPI-11796",
+              "summary": "17. The private landlord's \"response received\" email links to their own dashboard",
+              "type": "Story",
+              "status": "New",
+              "category": "new",
+              "start": "2027-02-18",
+              "due": "2027-03-31",
+              "forecast": true
             }
           ]
         },
@@ -1232,7 +1320,7 @@
   "totals": {
     "epics": 3,
     "epicsDone": 0,
-    "items": 91,
+    "items": 99,
     "itemsDone": 46,
     "undated": 0
   }
